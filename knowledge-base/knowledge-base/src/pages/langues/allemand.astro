@@ -1,0 +1,75 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+---
+<PageLayout
+  title="Allemand"
+  description="Allemand — Goethe-Institut, grammaire, vocabulaire professionnel."
+  section="langues"
+  icon="🇩🇪"
+  showToolkit={true}
+>
+  <div class="wip-banner">⚙️ Page en cours de rédaction</div>
+
+  {/* ── Barre de progression ── */}
+  <div style="max-width: 400px; margin-bottom: var(--space-6);">
+    <div style="display:flex; justify-content:space-between; margin-bottom: var(--space-2);">
+      <span style="font-family:var(--font-display); font-size:var(--text-sm);">Niveau actuel</span>
+      <span class="level-tag level-b2">B2</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill lang-fill" style="width: 65%"></div>
+    </div>
+  </div>
+
+  {/* ── Sections de contenu ── */}
+  <h2>// Vocabulaire</h2>
+  {/* ✏️ COMPLÉTER : vos listes de vocabulaire thématique */}
+  <details class="kb-accordion">
+    <summary>Vocabulaire Cybersécurité / Informatique</summary>
+    <div class="kb-accordion-content">
+      <p class="text-muted">→ À compléter...</p>
+    </div>
+  </details>
+  <details class="kb-accordion">
+    <summary>Vocabulaire général</summary>
+    <div class="kb-accordion-content">
+      <p class="text-muted">→ À compléter...</p>
+    </div>
+  </details>
+
+  <h2>// Grammaire</h2>
+  {/* ✏️ COMPLÉTER : points de grammaire clés */}
+  <details class="kb-accordion">
+    <summary>Points de grammaire essentiels</summary>
+    <div class="kb-accordion-content">
+      <p class="text-muted">→ À compléter...</p>
+    </div>
+  </details>
+
+  <h2>// Certifications</h2>
+  {/* ✏️ COMPLÉTER : certifications passées ou visées */}
+  <div class="cert-grid">
+    <div class="cert-badge">
+      <span class="cert-badge-icon">🇩🇪</span>
+      <div>
+        <div class="cert-badge-name">Certification visée</div>
+        <div class="cert-badge-issuer">→ À compléter</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>// Ressources &amp; Méthodes</h2>
+  <details class="kb-accordion">
+    <summary>Mes ressources favorites</summary>
+    <div class="kb-accordion-content">
+      <p class="text-muted">→ Livres, applications, podcasts, films...</p>
+    </div>
+  </details>
+  <details class="kb-accordion">
+    <summary>Méthodes d'apprentissage</summary>
+    <div class="kb-accordion-content">
+      <p class="text-muted">→ SRS (Anki), immersion, échanges linguistiques...</p>
+    </div>
+  </details>
+
+</PageLayout>

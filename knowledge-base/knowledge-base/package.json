@@ -1,0 +1,19 @@
+{
+  "name": "knowledge-base",
+  "type": "module",
+  "version": "0.0.1",
+  "description": "Base de connaissances personnelle – Cybersécurité & Langues",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^4.15.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.3",
+    "typescript": "^5.6.2"
+  }
+}

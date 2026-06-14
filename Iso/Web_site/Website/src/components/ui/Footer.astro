@@ -1,0 +1,166 @@
+---
+/**
+ * Footer.astro — Pied de page
+ * ────────────────────────────
+ * Props: aucune
+ */
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <!-- ── Colonne gauche : Identité ── -->
+    <div class="footer-brand">
+      <span class="footer-logo">🛡️ <strong>Cyber</strong><span class="footer-logo-accent">Knowledge</span></span>
+      <p class="footer-tagline">
+        Base de connaissances personnelle<br/>
+        Cybersécurité · Résilience Numérique · Langues
+      </p>
+      <!-- Ajouter ici vos liens sociaux / GitHub si souhaité -->
+    </div>
+
+    <!-- ── Colonnes de navigation ── -->
+    <nav aria-label="Navigation pied de page">
+      <div class="footer-nav-grid">
+        <div class="footer-nav-col">
+          <h3 class="footer-nav-title">Cybersécurité</h3>
+          <ul class="footer-nav-list">
+            <li><a href="/cybersecurite/vulnerabilites/">Vulnérabilités</a></li>
+            <li><a href="/cybersecurite/reseaux/">Réseaux</a></li>
+            <li><a href="/cybersecurite/incidents/">Incidents</a></li>
+            <li><a href="/cybersecurite/gouvernance/">Gouvernance</a></li>
+            <li><a href="/cybersecurite/tests/">Tests & Audits</a></li>
+            <li><a href="/cybersecurite/continuite/">Continuité</a></li>
+            <li><a href="/cybersecurite/gestion-risques/">Gestion des Risques</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-nav-col">
+          <h3 class="footer-nav-title">Langues</h3>
+          <ul class="footer-nav-list">
+            <li><a href="/langues/francais/">🇫🇷 Français</a></li>
+            <li><a href="/langues/anglais/">🇬🇧 Anglais</a></li>
+            <li><a href="/langues/chinois/">🇨🇳 Chinois</a></li>
+            <li><a href="/langues/japonais/">🇯🇵 Japonais</a></li>
+            <li><a href="/langues/allemand/">🇩🇪 Allemand</a></li>
+            <li><a href="/langues/espagnol/">🇪🇸 Espagnol</a></li>
+            <li><a href="/langues/arabe/">🇸🇦 Arabe</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ── Barre de bas ── -->
+  <div class="footer-bottom">
+    <span class="footer-copyright">
+      © {currentYear} — Base de Connaissances Personnelle
+    </span>
+    <span class="footer-tech">
+      Propulsé par <a href="https://astro.build" target="_blank" rel="noopener">Astro</a>
+    </span>
+  </div>
+</footer>
+
+<style>
+.site-footer {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  margin-top: auto;
+}
+
+.footer-inner {
+  max-width: var(--max-width-wide);
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-6) var(--space-8);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.footer-brand {}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.footer-logo-accent { color: var(--accent-cyber); }
+
+.footer-tagline {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  margin-top: var(--space-3);
+  line-height: 1.8;
+}
+
+.footer-nav-grid {
+  display: flex;
+  gap: var(--space-12);
+}
+
+.footer-nav-col {}
+
+.footer-nav-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--space-4);
+  border: none;
+  padding: 0;
+}
+
+.footer-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.footer-nav-list a {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.footer-nav-list a:hover {
+  color: var(--accent-cyber);
+  opacity: 1;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border-subtle);
+  max-width: var(--max-width-wide);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-copyright, .footer-tech {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.footer-tech a { color: var(--accent-cyber-dim); }
+.footer-tech a:hover { color: var(--accent-cyber); opacity: 1; }
+
+@media (max-width: 768px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+  .footer-nav-grid { gap: var(--space-6); }
+  .footer-bottom { flex-direction: column; gap: var(--space-2); text-align: center; }
+}
+</style>

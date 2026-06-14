@@ -1,0 +1,50 @@
+---
+import PageLayout from '../../../../layouts/PageLayout.astro';
+---
+<PageLayout title="CISSP" section="cyber" icon="🏅"
+  description="Certified Information Systems Security Professional — Certification (ISC)²." showToolkit={false}>
+
+  <div class="wip-banner">⚙️ Page en cours de rédaction</div>
+
+  <p>Le <strong>CISSP</strong> (Certified Information Systems Security Professional) est la certification
+  professionnelle de référence en sécurité de l'information, délivrée par <strong>(ISC)²</strong>.
+  Reconnu mondialement, il atteste d'une expertise large en sécurité sur 8 domaines (CBK).</p>
+
+  <div class="alert alert-warning">
+    <span class="alert-icon">⚠️</span>
+    <div class="alert-content">
+      <strong>Prérequis</strong>
+      <p>5 ans d'expérience professionnelle dans au moins 2 des 8 domaines du CBK.
+      Une dérogation d'un an est possible avec un diplôme universitaire.</p>
+    </div>
+  </div>
+
+  <h2>// Les 8 Domaines du CBK 2024</h2>
+  <div class="kb-table-wrapper">
+    <table class="kb-table">
+      <thead><tr><th>#</th><th>Domaine</th><th>Poids examen</th></tr></thead>
+      <tbody>
+        {[
+          ['1', 'Security & Risk Management',           '16%'],
+          ['2', 'Asset Security',                       '10%'],
+          ['3', 'Security Architecture & Engineering',  '13%'],
+          ['4', 'Communication & Network Security',     '13%'],
+          ['5', 'Identity & Access Management (IAM)',   '13%'],
+          ['6', 'Security Assessment & Testing',        '12%'],
+          ['7', 'Security Operations',                  '13%'],
+          ['8', 'Software Development Security',        '10%'],
+        ].map(([n, d, p]) => (
+          <tr><td><strong style="color:var(--accent-cyber);">{n}</strong></td><td>{d}</td><td>{p}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>// Notes personnelles</h2>
+  <details class="kb-accordion"><summary>Ressources de préparation</summary>
+    <div class="kb-accordion-content"><p class="text-muted">→ À compléter...</p></div>
+  </details>
+  <details class="kb-accordion"><summary>Flashcards domaine par domaine</summary>
+    <div class="kb-accordion-content"><p class="text-muted">→ À compléter...</p></div>
+  </details>
+</PageLayout>

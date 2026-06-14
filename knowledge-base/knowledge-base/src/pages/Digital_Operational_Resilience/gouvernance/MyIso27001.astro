@@ -1,0 +1,125 @@
+---
+/**
+ * iso27001.astro — ISO/IEC 27001:2022 (page complète)
+ * URL : /Digital_Operational_Resilience/gouvernance/iso27001/
+ */
+import PageLayout from '../../../layouts/PageLayout.astro';
+
+// Famille ISO 27000
+const isoFamily = [
+  { norme: 'ISO 27000', titre: 'Vocabulary & Introduction',          role: 'Définitions communes', certifiable: false },
+  { norme: 'ISO 27001', titre: 'SMSI — Exigences',                  role: 'Norme principale — CERTIFIABLE', certifiable: true },
+  { norme: 'ISO 27002', titre: 'Lignes directrices des contrôles',   role: 'Guide d\'implémentation des contrôles (Annexe A)', certifiable: false },
+  { norme: 'ISO 27003', titre: 'Guidance d\'implémentation',         role: 'Comment implémenter le SMSI', certifiable: false },
+  { norme: 'ISO 27004', titre: 'Surveillance & Mesure',              role: 'Métriques et indicateurs de performance', certifiable: false },
+  { norme: 'ISO 27005', titre: 'Gestion des risques',                role: 'Processus d\'évaluation des risques SI', certifiable: false },
+  { norme: 'ISO 27017', titre: 'Sécurité cloud',                     role: 'Extension cloud services (fournisseur/client)', certifiable: false },
+  { norme: 'ISO 27018', titre: 'Protection PII dans le cloud',       role: 'Données personnelles hébergées dans le cloud', certifiable: false },
+  { norme: 'ISO 27035', titre: 'Gestion des incidents',              role: 'Processus de réponse à incident', certifiable: false },
+  { norme: 'ISO 27701', titre: 'Extension vie privée (SMVP)',        role: 'Extension RGPD/PII au SMSI', certifiable: false },
+];
+
+// 93 contrôles Annexe A — 4 thèmes
+const annexeA = [
+  {
+    theme: 'Organisationnel',
+    num: 37,
+    icon: '🏢',
+    color: 'var(--accent-cyber)',
+    exemples: ['Politiques de sécurité', 'Gestion des rôles', 'Intelligence sur les menaces', 'Sécurité fournisseurs', 'Retour d\'expérience incidents'],
+  },
+  {
+    theme: 'Humain',
+    num: 8,
+    icon: '👤',
+    color: 'var(--accent-purple-light)',
+    exemples: ['Sensibilisation', 'Formation', 'Télétravail', 'Responsabilités post-départ', 'Signalement des incidents'],
+  },
+  {
+    theme: 'Physique',
+    num: 14,
+    icon: '🔒',
+    color: 'var(--color-warning)',
+    exemples: ['Périmètre physique', 'Contrôle d\'accès physique', 'Protection matériel', 'Câblage sécurisé', 'Destruction sécurisée'],
+  },
+  {
+    theme: 'Technologique',
+    num: 34,
+    icon: '💻',
+    color: 'var(--color-success)',
+    exemples: ['Gestion des accès', 'Chiffrement', 'SIEM / Journalisation', 'Sécurité réseau', 'Codage sécurisé', 'Sécurité cloud'],
+  },
+];
+
+// 11 nouveaux contrôles 2022
+const newControls = [
+  'Threat Intelligence (5.7)',
+  'Sécurité cloud (5.23)',
+  'Continuité ICT (5.30)',
+  'Sécurité physique surveillance (7.4)',
+  'Gestion de la configuration (8.9)',
+  'Data masking / Masquage (8.11)',
+  'Data leakage prevention (8.12)',
+  'Activité de surveillance (8.16)',
+  'Filtrage web (8.23)',
+  'Codage sécurisé (8.28)',
+  'ICT readiness for business continuity (5.30)',
+];
+
+// Clauses normatives (4-10)
+const clauses = [
+  { n: '4', titre: 'Contexte de l\'organisation', desc: 'Enjeux internes/externes, parties intéressées, périmètre du SMSI' },
+  { n: '5', titre: 'Leadership',                  desc: 'Engagement direction, politique de sécurité, rôles & responsabilités' },
+  { n: '6', titre: 'Planification',               desc: 'Évaluation des risques, traitement des risques, objectifs de sécurité' },
+  { n: '7', titre: 'Support',                     desc: 'Ressources, compétences, sensibilisation, communication, documentation' },
+  { n: '8', titre: 'Réalisation',                 desc: 'Mise en œuvre du traitement des risques, plan de traitement' },
+  { n: '9', titre: 'Évaluation des performances', desc: 'Surveillance, mesure, audit interne, revue de direction' },
+  { n: '10', titre: 'Amélioration',               desc: 'Non-conformités, actions correctives, amélioration continue' },
+];
+---
+
+<PageLayout
+  title="ISO/IEC 27001:2022"
+  description="Introduction to ISO27001:2022"
+  section="cyber"
+  icon="📋"
+  badge="Mis à jour 2022"
+  showToolkit={false}
+>
+
+
+
+</PageLayout>
+
+
+<style>
+/* Étapes de certification */
+.cert-steps { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-4); }
+
+.cert-step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast);
+}
+.cert-step:hover { border-color: var(--border-default); }
+
+
+
+.cert-step-label {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.cert-step-desc {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+</style>

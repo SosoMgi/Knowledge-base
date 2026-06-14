@@ -1,0 +1,79 @@
+---
+/**
+ * gouvernance/index.astro — Vue d'ensemble Gouvernance
+ * URL : /Digital_Operational_Resilience/gouvernance/
+ */
+import PageLayout from '../../../layouts/PageLayout.astro';
+
+const frameworks = [
+  {
+    icon: '📋', title: 'ISO/IEC 27001:2022',
+    href: '/Digital_Operational_Resilience/gouvernance/MyIso27001',
+    desc: 'Système de Management de la Sécurité de l\'Information (SMSI)',
+    badge: 'Publié', badgeClass: 'badge-new',
+    tags: ['SMSI', 'Certifiable', 'International'],
+  },
+  {
+    icon: '🇺🇸', title: 'NIST CSF 2.0',
+    href: '/Digital_Operational_Resilience/gouvernance/nist/',
+    desc: 'Cybersecurity Framework du National Institute of Standards and Technology',
+    badge: 'En cours', badgeClass: 'badge-wip',
+    tags: ['Framework', 'USA', 'Gratuit'],
+  },
+  {
+    icon: '🏅', title: 'CISSP',
+    href: '/Digital_Operational_Resilience/gouvernance/cissp/',
+    desc: 'Certified Information Systems Security Professional — (ISC)²',
+    badge: 'En cours', badgeClass: 'badge-wip',
+    tags: ['Certification', '8 Domaines', 'Expérience requise'],
+  },
+  {
+    icon: '🇪🇺', title: 'DORA',
+    href: '/Digital_Operational_Resilience/gouvernance/dora/',
+    desc: 'Digital Operational Resilience Act — Règlement UE 2022/2554',
+    badge: 'En cours', badgeClass: 'badge-wip',
+    tags: ['UE', 'Finance', 'Obligatoire'],
+  },
+  {
+    icon: '🔍', title: 'EBIOS Risk Manager',
+    href: '/Digital_Operational_Resilience/gouvernance/ebios/',
+    desc: 'Méthode d\'analyse de risques de l\'ANSSI',
+    badge: 'En cours', badgeClass: 'badge-wip',
+    tags: ['ANSSI', 'France', 'Risques'],
+  },
+];
+---
+
+<PageLayout
+  title="Gouvernance"
+  description="Normes, cadres et certifications en gouvernance de la sécurité de l'information."
+  section="cyber"
+  icon="⚖️"
+  showToolkit={false}
+>
+
+  <p>
+    Cette section couvre les principaux <strong>cadres de gouvernance</strong>,
+    <strong>normes internationales</strong> et <strong>certifications professionnelles</strong>
+    en sécurité de l'information et résilience numérique.
+  </p>
+
+  <div class="card-grid" style="margin-top: var(--space-8);">
+    {frameworks.map(f => (
+      <a href={f.href} class="card-item" style="text-decoration:none; display:flex; flex-direction:column; gap:0.75rem;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <span class="card-item-icon" style="margin-bottom:0;">{f.icon}</span>
+          <span class={`badge ${f.badgeClass}`}>{f.badge}</span>
+        </div>
+        <div class="card-item-title">{f.title}</div>
+        <p class="card-item-desc">{f.desc}</p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:auto;">
+          {f.tags.map(t => (
+            <span style="font-family:var(--font-display); font-size:0.65rem; padding:2px 6px; border-radius:4px; background:var(--bg-raised); color:var(--text-muted); border:1px solid var(--border-subtle);">{t}</span>
+          ))}
+        </div>
+      </a>
+    ))}
+  </div>
+
+</PageLayout>

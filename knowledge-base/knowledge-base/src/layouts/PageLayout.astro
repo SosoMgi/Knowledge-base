@@ -1,0 +1,135 @@
+---
+/**
+ * PageLayout.astro — Layout pour toutes les pages de contenu
+ *
+ * Props :
+ *   title       : string            — Titre de la page
+ *   description : string?           — Meta description
+ *   section     : 'cyber'|'langues' — Section active (choisit la sidebar)
+ *   icon        : string?           — Emoji/icône avant le titre
+ *   badge       : string?           — Badge accolé au titre
+ *   showToolkit : boolean?          — Afficher la boîte à outils (défaut: true)
+ *
+ * Utilisation dans une page :
+ *   ---
+ *   import PageLayout from '../../layouts/PageLayout.astro';
+ *   ---
+ *   <PageLayout title="Ma Page" section="cyber" icon="🔍">
+ *     <p>Mon contenu...</p>
+ *   </PageLayout>
+ */
+
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Sidebar from '../components/Sidebar.astro';
+import ComponentShowcase from '../components/ui/ComponentShowcase.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  section: 'cyber' | 'langues';
+  icon?: string;
+  badge?: string;
+  showToolkit?: boolean;
+}
+
+const {
+  title,
+  description,
+  section,
+  icon,
+  badge,
+  showToolkit = true,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const titleClass  = section === 'cyber' ? 'page-title' : 'page-title lang-title';
+
+// Fil d'Ariane (breadcrumb) — libellé de la section
+const sectionLabel = section === 'cyber' ? 'Cybersécurité' : 'Langues';
+const sectionHref  = section === 'cyber' ? '/Digital_Operational_Resilience/' : '/langues/';
+const isIndexPage  = currentPath === sectionHref;
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="layout-wrapper">
+
+    <!-- En-tête avec navigation -->
+    <Header />
+
+    <!-- Contenu principal -->
+    <main class="main-content" id="main-content">
+      <div class="with-sidebar">
+
+        <!-- Sidebar gauche -->
+        <Sidebar section={section} current={currentPath} />
+
+        <!-- Zone de contenu -->
+        <article class="content-area">
+
+          <!-- En-tête de page -->
+          <header class="page-header">
+
+            <!-- Fil d'Ariane -->
+            <nav class="breadcrumb" aria-label="Fil d'Ariane">
+              <a href="/">Accueil</a>
+              <span class="breadcrumb-sep">/</span>
+              <a href={sectionHref}>{sectionLabel}</a>
+              {!isIndexPage && (
+                <>
+                  <span class="breadcrumb-sep">/</span>
+                  <span aria-current="page">{title}</span>
+                </>
+              )}
+            </nav>
+
+            <!-- Titre principal -->
+            <div class="page-title-wrapper">
+              {icon && <span class="page-title-icon" aria-hidden="true">{icon}</span>}
+              <h1 class={titleClass}>{title}</h1>
+              {badge && <span class="badge badge-cyber">{badge}</span>}
+            </div>
+
+            {description && (
+              <p class="page-description">{description}</p>
+            )}
+          </header>
+
+          <hr class="divider" />
+
+          <!-- Boîte à outils (désactivable par page) -->
+          <ComponentShowcase show={showToolkit} />
+
+          <!-- Contenu de la page (slot) -->
+          <div class="page-content">
+            <slot />
+          </div>
+
+        </article>
+      </div>
+    </main>
+
+    <Footer />
+  </div>
+</BaseLayout>
+
+<style>
+.page-header { margin-bottom: var(--space-6); animation: fadeInUp 0.5s ease; }
+
+.breadcrumb {
+  display: flex; align-items: center; gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  font-family: var(--font-display); font-size: var(--text-xs); color: var(--text-muted);
+}
+.breadcrumb a { color: var(--text-muted); text-decoration: none; }
+.breadcrumb a:hover { color: var(--text-secondary); }
+.breadcrumb-sep { opacity: 0.4; }
+
+.page-title-wrapper {
+  display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+}
+.page-title-icon { font-size: 2rem; }
+.page-description { font-size: var(--text-base); color: var(--text-secondary); max-width: 680px; line-height: 1.7; margin: 0; }
+</style>

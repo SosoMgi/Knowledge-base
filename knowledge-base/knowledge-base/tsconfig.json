@@ -1,0 +1,16 @@
+{
+  // tsconfig.json – Configuration TypeScript pour Astro
+  // Astro recommande d'étendre une des ses configs de base :
+  // "strictest" | "strict" | "base"
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    // Permettre les imports de chemins absolus (ex: src/components/…)
+    "baseUrl": ".",
+    "paths": {
+      "@components/*": ["src/components/*"],
+      "@layouts/*":    ["src/layouts/*"],
+      "@styles/*":     ["src/styles/*"],
+      "@pages/*":      ["src/pages/*"]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# Dossier généré par Astro au build
+dist/
+.output/
+
+# Dossier de cache Astro
+.astro/
+
+# Dépendances Node.js (ne pas commiter)
+node_modules/
+
+# Fichiers systèmes
+.DS_Store
+Thumbs.db
+
+# Variables d'environnement (NE JAMAIS commiter)
+.env
+.env.local
+.env.production
+
+# Logs
+*.log
+npm-debug.log*

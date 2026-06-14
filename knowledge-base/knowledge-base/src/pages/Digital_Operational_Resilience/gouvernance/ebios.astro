@@ -1,0 +1,43 @@
+---
+import PageLayout from '../../../../layouts/PageLayout.astro';
+---
+<PageLayout title="EBIOS Risk Manager" section="cyber" icon="🔍"
+  description="Méthode d'analyse de risques de l'ANSSI — Expression des Besoins et Identification des Objectifs de Sécurité." showToolkit={false}>
+
+  <div class="wip-banner">⚙️ Page en cours de rédaction</div>
+
+  <p><strong>EBIOS Risk Manager</strong> est la méthode officielle de l'ANSSI pour l'analyse
+  et le traitement des risques de sécurité numérique, publiée en 2018.
+  Elle est recommandée pour les OIV, OSE, administrations et entités sensibles.</p>
+
+  <h2>// Les 5 Ateliers EBIOS RM</h2>
+  <div class="kb-table-wrapper">
+    <table class="kb-table">
+      <thead><tr><th>#</th><th>Atelier</th><th>Objectif</th><th>Livrables</th></tr></thead>
+      <tbody>
+        {[
+          ['1', 'Cadrage et socle de sécurité',      'Périmètre, biens supports, conformité',     'Socle de sécurité, biens essentiels'],
+          ['2', 'Sources de risque',                  'Identifier les acteurs malveillants',        'Couples SR/OV pertinents'],
+          ['3', 'Scénarios stratégiques',             'Chemins d\'attaque de haut niveau',          'Cartographie de la menace, niveaux de risque'],
+          ['4', 'Scénarios opérationnels',            'Scénarios techniques détaillés',             'Vraisemblance des scénarios'],
+          ['5', 'Traitement du risque',               'Plan de traitement, risques résiduels',      'PTRA, risques résiduels acceptés'],
+        ].map(([n, a, o, d]) => (
+          <tr>
+            <td><strong style="color:var(--accent-cyber);">A{n}</strong></td>
+            <td><strong>{a}</strong></td>
+            <td style="color:var(--text-secondary);">{o}</td>
+            <td style="color:var(--text-muted); font-size:var(--text-xs);">{d}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>// Notes personnelles</h2>
+  <details class="kb-accordion"><summary>Cas pratique — Analyse EBIOS d'un SI industriel</summary>
+    <div class="kb-accordion-content"><p class="text-muted">→ À compléter...</p></div>
+  </details>
+  <details class="kb-accordion"><summary>Comparaison EBIOS RM vs ISO 27005</summary>
+    <div class="kb-accordion-content"><p class="text-muted">→ À compléter...</p></div>
+  </details>
+</PageLayout>

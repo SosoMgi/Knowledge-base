@@ -1,0 +1,269 @@
+---
+/**
+ * index.astro — Page d'accueil
+ * ─────────────────────────────
+ * URL : /
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Accueil">
+  <div class="layout-wrapper">
+    <Header />
+
+    <main style="padding-top: var(--header-height);">
+
+      <!-- ══ HERO ══ -->
+      <section class="hero">
+        <div class="hero-inner">
+          <span class="section-prefix">base de connaissances personnelle</span>
+          <h1 class="hero-title">
+            Cyber<span class="hero-accent">Knowledge</span>
+          </h1>
+          <p class="hero-sub">
+            Recueil structuré de mes connaissances en <strong>Cybersécurité</strong>,
+            <strong>Résilience Opérationnelle Numérique</strong> et <strong>Langues</strong> —
+            normes, cadres, certifications et apprentissages.
+          </p>
+          <div class="hero-actions">
+            <a href="/Digital_Operational_Resilience/" class="btn btn-primary">🛡️ Explorer la Cybersécurité</a>
+            <a href="/langues/"       class="btn btn-outline">🌏 Voir les Langues</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ DEUX SECTIONS PRINCIPALES ══ -->
+      <section class="home-sections container">
+        <h2 class="home-sections-title">
+          <span class="section-prefix">navigation</span>
+          Deux grandes sections
+        </h2>
+
+        <div class="home-card-row">
+
+          <!-- Carte Cybersécurité -->
+          <a href="/Digital_Operational_Resilience/" class="home-big-card home-big-card--cyber">
+            <div class="hbc-icon">🛡️</div>
+            <h2 class="hbc-title">Cybersécurité &amp; Résilience Numérique</h2>
+            <p class="hbc-desc">
+              Gouvernance, normes (ISO 27001, NIST, DORA), gestion des risques,
+              tests d'intrusion, réponse à incident et continuité d'activité.
+            </p>
+            <div class="hbc-tags">
+              {['ISO 27001', 'NIST', 'DORA', 'CISSP', 'EBIOS', 'Pentest', 'SOC'].map(t => (
+                <span class="badge badge-cyber">{t}</span>
+              ))}
+            </div>
+            <div class="hbc-arrow">→</div>
+          </a>
+
+          <!-- Carte Langues -->
+          <a href="/langues/" class="home-big-card home-big-card--lang">
+            <div class="hbc-icon">🌏</div>
+            <h2 class="hbc-title">Langues</h2>
+            <p class="hbc-desc">
+              Progression, vocabulaire, grammaire et ressources pour chaque langue
+              étudiée — du français natif à l'arabe en cours d'apprentissage.
+            </p>
+            <div class="hbc-tags">
+              {['🇫🇷 Français', '🇬🇧 Anglais', '🇨🇳 Chinois', '🇯🇵 Japonais', '🇩🇪 Allemand', '🇪🇸 Espagnol', '🇸🇦 Arabe'].map(t => (
+                <span class="badge badge-lang">{t}</span>
+              ))}
+            </div>
+            <div class="hbc-arrow">→</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- ══ CERTIFICATIONS / QUICK STATS ══ -->
+      <section class="home-stats container">
+        <h2>
+          <span class="section-prefix">vue d'ensemble</span>
+          Certifications &amp; Apprentissages
+        </h2>
+
+        <div class="grid-3">
+          {[
+            { icon: '📜', label: 'Certifications en cours',  value: '—', note: 'À compléter' },
+            { icon: '📚', label: 'Cadres maîtrisés',         value: '—', note: 'ISO, NIST, DORA…' },
+            { icon: '🌐', label: 'Langues en apprentissage', value: '7',  note: 'FR, EN, ZH, JA, DE, ES, AR' },
+          ].map(s => (
+            <div class="stat-card card">
+              <span class="stat-icon">{s.icon}</span>
+              <div class="stat-value">{s.value}</div>
+              <div class="stat-label">{s.label}</div>
+              <div class="stat-note">{s.note}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+    </main>
+
+    <Footer />
+  </div>
+</BaseLayout>
+
+<style>
+/* ── HERO ── */
+.hero {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-20) var(--space-6);
+  position: relative;
+}
+
+/* Lueur centrale */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 500px; height: 300px;
+  background: radial-gradient(ellipse, rgba(0,229,255,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-inner { max-width: 720px; position: relative; z-index: 1; }
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-5);
+  -webkit-text-fill-color: unset;
+  background: none;
+}
+
+.hero-accent {
+  background: linear-gradient(135deg, var(--accent-cyber), var(--accent-purple-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: var(--space-8);
+}
+
+.hero-sub strong { color: var(--text-primary); font-weight: 600; }
+
+.hero-actions {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ── Sections principales ── */
+.home-sections { padding: var(--space-16) var(--space-6); }
+.home-sections-title { font-size: var(--text-xl); margin-bottom: var(--space-6); }
+
+.home-card-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+@media (max-width: 768px) {
+  .home-card-row { grid-template-columns: 1fr; }
+}
+
+.home-big-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-8);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  text-decoration: none;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.home-big-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.home-big-card--cyber::before {
+  background: linear-gradient(90deg, var(--accent-cyber), var(--accent-purple));
+}
+.home-big-card--lang::before {
+  background: linear-gradient(90deg, var(--accent-lang), #ff8c00);
+}
+
+.home-big-card:hover { transform: translateY(-4px); border-color: var(--border-default); opacity: 1; }
+.home-big-card:hover::before { opacity: 1; }
+
+.hbc-icon { font-size: 2.5rem; }
+
+.hbc-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.home-big-card--cyber .hbc-title { color: var(--accent-cyber); }
+.home-big-card--lang  .hbc-title { color: var(--accent-lang); }
+
+.hbc-desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.hbc-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.hbc-arrow {
+  margin-top: auto;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  align-self: flex-end;
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.home-big-card:hover .hbc-arrow {
+  transform: translateX(4px);
+}
+.home-big-card--cyber:hover .hbc-arrow { color: var(--accent-cyber); }
+.home-big-card--lang:hover  .hbc-arrow { color: var(--accent-lang); }
+
+/* ── Stats ── */
+.home-stats { padding: 0 var(--space-6) var(--space-16); }
+
+.stat-card { text-align: center; }
+.stat-icon  { font-size: 2rem; display: block; margin-bottom: var(--space-3); }
+.stat-value {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: 700;
+  color: var(--accent-cyber);
+  margin-bottom: var(--space-2);
+}
+.stat-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-1);
+}
+.stat-note { font-size: var(--text-xs); color: var(--text-muted); }
+</style>

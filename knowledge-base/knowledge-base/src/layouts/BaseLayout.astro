@@ -1,0 +1,70 @@
+---
+/**
+ * BaseLayout.astro — Structure HTML de base (head, meta, scripts globaux)
+ *
+ * Props :
+ *   title       : string  — Titre de l'onglet
+ *   description : string? — Meta description SEO
+ */
+
+// ── Import du CSS global (OBLIGATOIRE ici, méthode correcte avec Astro) ──
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Base de connaissances — Cybersécurité, Résilience Numérique & Langues',
+} = Astro.props;
+
+const fullTitle = title === 'Accueil'
+  ? 'CyberKnowledge — Base de Connaissances'
+  : `${title} | CyberKnowledge`;
+---
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Polices Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Slot head : injecter des styles/scripts propres à une page -->
+  <slot name="head" />
+</head>
+
+<body>
+  <!--
+    <slot /> est le point d'injection du contenu de chaque page.
+    Tout ce qui est entre <BaseLayout> ... </BaseLayout> s'insère ici.
+  -->
+  <slot />
+
+  <!-- Script global : menu mobile + lien actif -->
+  <script>
+    // Marquer le lien actif dans la navigation
+    const path = window.location.pathname;
+    document.querySelectorAll('a[href]').forEach(link => {
+      const href = link.getAttribute('href') ?? '';
+      if (path === href || (href.length > 1 && path.startsWith(href))) {
+        link.classList.add('nav-link-active');
+      }
+    });
+  </script>
+</body>
+</html>

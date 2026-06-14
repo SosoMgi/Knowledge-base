@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche Complète — Arabe pour Francophones</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════
+   RESET & VARIABLES
+═══════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --ink:          #1a1a2e;
+  --ink-light:    #3d3d5c;
+  --ink-dim:      #888899;
+  --bg:           #ffffff;
+  --bg-warm:      #fdfcf9;
+  --bg-section:   #f5f4ef;
+  --accent:       #b5341a;
+  --accent2:      #7a3a9a;
+  --green:        #1a6b3c;
+  --blue:         #1a3f88;
+  --gold:         #a07010;
+  --teal:         #0e6b6b;
+  --border:       #ddd6c8;
+  --border-strong:#b8b0a0;
+  --font-body:    'Crimson Pro', Georgia, serif;
+  --font-ar:      'Amiri', serif;
+  --font-mono:    'JetBrains Mono', monospace;
+  --r:            5px;
+}
+
+/* ═══════════════════════════════════════════════════
+   BODY & LAYOUT
+═══════════════════════════════════════════════════ */
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.65;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 28px 60px;
+}
+
+/* ═══════════════════════════════════════════════════
+   COVER
+═══════════════════════════════════════════════════ */
+.cover {
+  text-align: center;
+  border-top: 4px solid var(--ink);
+  border-bottom: 4px solid var(--ink);
+  padding: 28px 0 22px;
+  margin-bottom: 32px;
+  position: relative;
+}
+.cover-badge {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 10px;
+}
+.cover h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+.cover h1 em { color: var(--accent); font-style: normal; }
+.cover-sub {
+  font-size: 0.95rem;
+  color: var(--ink-dim);
+  font-style: italic;
+  margin-bottom: 14px;
+}
+.cover-ar {
+  font-family: var(--font-ar);
+  font-size: 1.55rem;
+  color: var(--gold);
+  direction: rtl;
+  margin-bottom: 14px;
+}
+.cover-pills {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cover-pill {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--ink-light);
+  border: 1px solid var(--border-strong);
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+/* ═══════════════════════════════════════════════════
+   TABLE OF CONTENTS
+═══════════════════════════════════════════════════ */
+.toc {
+  background: var(--bg-section);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  padding: 16px 20px;
+  margin-bottom: 36px;
+  column-count: 2;
+  column-gap: 24px;
+}
+.toc-title {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 10px;
+  column-span: all;
+}
+.toc a {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  color: var(--blue);
+  text-decoration: none;
+  font-size: 0.88rem;
+  line-height: 1.9;
+  break-inside: avoid;
+}
+.toc a:hover { text-decoration: underline; }
+.toc-n {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--accent);
+  min-width: 20px;
+}
+
+/* ═══════════════════════════════════════════════════
+   CHAPTER & SECTION HEADERS
+═══════════════════════════════════════════════════ */
+.ch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 44px 0 18px;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: var(--r);
+}
+.ch-num {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+  white-space: nowrap;
+}
+.ch h2 { font-size: 1.35rem; font-weight: 700; flex: 1; }
+.ch .ar-title {
+  font-family: var(--font-ar);
+  font-size: 1.4rem;
+  color: #e8c96a;
+  direction: rtl;
+}
+
+.sh {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 26px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--border-strong);
+}
+.sh h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  flex: 1;
+  color: var(--ink);
+}
+.sh .ar { font-family: var(--font-ar); font-size: 1.1rem; color: var(--gold); direction: rtl; }
+.sh-tag {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--ink-dim);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════════════════
+   PROSE
+═══════════════════════════════════════════════════ */
+p { margin-bottom: 0.75em; color: var(--ink-light); font-size: 0.95rem; }
+p strong { color: var(--ink); font-weight: 600; }
+p em { color: var(--accent2); font-style: italic; }
+
+/* ═══════════════════════════════════════════════════
+   ARABIC TEXT
+═══════════════════════════════════════════════════ */
+.ar  { font-family: var(--font-ar); font-size: 1.3em; color: var(--gold); direction: rtl; display: inline; }
+.tr  { font-family: var(--font-mono); font-size: 0.8em; color: var(--blue); font-style: italic; }
+.ar-block {
+  font-family: var(--font-ar);
+  font-size: 2rem;
+  color: var(--gold);
+  direction: rtl;
+  text-align: center;
+  display: block;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+
+/* ═══════════════════════════════════════════════════
+   CALLOUTS
+═══════════════════════════════════════════════════ */
+.box {
+  border-left: 4px solid var(--gold);
+  background: rgba(160,112,16,0.05);
+  padding: 10px 14px;
+  border-radius: 0 var(--r) var(--r) 0;
+  margin: 12px 0;
+}
+.box.warn  { border-left-color: var(--accent);  background: rgba(181,52,26,0.04); }
+.box.tip   { border-left-color: var(--green);   background: rgba(26,107,60,0.04); }
+.box.info  { border-left-color: var(--blue);    background: rgba(26,63,136,0.04); }
+.box.rule  { border-left-color: var(--accent2); background: rgba(122,58,154,0.04); }
+.box.note  { border-left-color: var(--teal);    background: rgba(14,107,107,0.04); }
+.box-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--gold);
+}
+.box.warn .box-label  { color: var(--accent); }
+.box.tip  .box-label  { color: var(--green); }
+.box.info .box-label  { color: var(--blue); }
+.box.rule .box-label  { color: var(--accent2); }
+.box.note .box-label  { color: var(--teal); }
+.box p { margin: 0; color: var(--ink); }
+.box p + p { margin-top: 4px; }
+
+/* ═══════════════════════════════════════════════════
+   TABLES
+═══════════════════════════════════════════════════ */
+.tw { overflow-x: auto; margin: 10px 0; border-radius: var(--r); border: 1px solid var(--border-strong); }
+table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+thead th {
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 8px 9px;
+  text-align: center;
+  white-space: nowrap;
+}
+thead th:first-child { text-align: left; padding-left: 12px; }
+.th-green { background: #1a3a1a !important; }
+.th-blue  { background: #1a2a4a !important; }
+.th-gold  { background: #3a2a00 !important; }
+tbody tr { border-bottom: 1px solid var(--border); }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:nth-child(even) { background: var(--bg-warm); }
+tbody tr:hover { background: rgba(160,112,16,0.05); }
+td { padding: 8px 9px; text-align: center; vertical-align: middle; color: var(--ink-light); font-size: 0.88rem; }
+td:first-child { text-align: left; padding-left: 12px; }
+.cd { border-left: 1px solid var(--border); }
+.tar  { font-family: var(--font-ar); font-size: 1.45rem; color: var(--gold); direction: rtl; }
+.tar-g{ font-family: var(--font-ar); font-size: 1.45rem; color: var(--green); direction: rtl; }
+.tar-b{ font-family: var(--font-ar); font-size: 1.45rem; color: var(--blue); direction: rtl; }
+.tar-r{ font-family: var(--font-ar); font-size: 1.45rem; color: var(--accent); direction: rtl; }
+.tar-p{ font-family: var(--font-ar); font-size: 1.45rem; color: var(--accent2); direction: rtl; }
+.ttr  { font-family: var(--font-mono); font-size: 0.75rem; color: var(--blue); }
+.tna  { color: var(--ink-dim); font-size: 0.78rem; font-style: italic; }
+.tsuf { font-family: var(--font-ar); font-size: 1.3rem; color: var(--accent); font-weight: bold; }
+
+/* ═══════════════════════════════════════════════════
+   VOWEL CARDS
+═══════════════════════════════════════════════════ */
+.vgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+.vcard {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  padding: 14px 10px;
+  text-align: center;
+  background: var(--bg-warm);
+}
+.vsign { font-family: var(--font-ar); font-size: 2.8rem; color: var(--accent); display: block; line-height: 1.1; margin-bottom: 6px; }
+.vname { font-family: var(--font-mono); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-dim); }
+.vsound { font-family: var(--font-mono); font-size: 1rem; color: var(--blue); font-weight: 700; }
+.vdesc { font-size: 0.75rem; color: var(--ink-dim); margin-top: 4px; }
+
+/* ═══════════════════════════════════════════════════
+   FORMULA / CONJUGATION BLOCKS
+═══════════════════════════════════════════════════ */
+.fblock {
+  background: var(--bg-section);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 12px 16px;
+  margin: 10px 0;
+  direction: rtl;
+}
+.frow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  direction: rtl;
+}
+.frow:last-child { border-bottom: none; }
+.far  { font-family: var(--font-ar); font-size: 1.55rem; color: var(--gold); min-width: 70px; text-align: right; }
+.fop  { color: var(--ink-dim); font-family: var(--font-mono); font-size: 0.95rem; }
+.fres { font-family: var(--font-ar); font-size: 1.55rem; color: var(--green); }
+.ftr  { font-family: var(--font-mono); font-size: 0.75rem; color: var(--blue); direction: ltr; background: rgba(26,63,136,0.08); padding: 1px 6px; border-radius: 3px; }
+.ffr  { font-family: var(--font-body); font-size: 0.8rem; color: var(--ink-dim); direction: ltr; }
+
+/* ═══════════════════════════════════════════════════
+   GRID LAYOUTS
+═══════════════════════════════════════════════════ */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+
+/* ═══════════════════════════════════════════════════
+   CARDS
+═══════════════════════════════════════════════════ */
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 12px;
+  background: var(--bg-warm);
+}
+.card-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-dim);
+  margin-bottom: 6px;
+}
+.card-ar {
+  font-family: var(--font-ar);
+  font-size: 1.8rem;
+  color: var(--gold);
+  direction: rtl;
+  display: block;
+  margin-bottom: 3px;
+}
+.card-tr { font-family: var(--font-mono); font-size: 0.75rem; color: var(--blue); }
+.card-fr { font-size: 0.82rem; color: var(--ink-dim); margin-top: 2px; }
+
+/* ═══════════════════════════════════════════════════
+   COMPARE BOX
+═══════════════════════════════════════════════════ */
+.cmp {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin: 10px 0;
+}
+.cmp-side { padding: 14px; text-align: center; }
+.cmp-side:first-child { border-right: 1px solid var(--border-strong); background: var(--bg-warm); }
+.cmp-lbl { font-family: var(--font-mono); font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-dim); margin-bottom: 8px; }
+.cmp-ar  { font-family: var(--font-ar); font-size: 2rem; color: var(--gold); direction: rtl; display: block; margin-bottom: 3px; }
+.cmp-tr  { font-family: var(--font-mono); font-size: 0.75rem; color: var(--blue); }
+.cmp-fr  { font-size: 0.88rem; color: var(--ink); margin-top: 3px; }
+
+/* ═══════════════════════════════════════════════════
+   PRONOUN GRID (3 categories)
+═══════════════════════════════════════════════════ */
+.pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+.pcol-head {
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: center;
+  padding: 8px;
+  border-radius: var(--r) var(--r) 0 0;
+}
+.pcol-head .ar { font-family: var(--font-ar); font-size: 1.1rem; color: #e8c96a; display: block; margin-top: 2px; }
+.pcard {
+  border: 1px solid var(--border);
+  border-top: none;
+  padding: 7px 8px;
+  text-align: center;
+  background: var(--bg-warm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.pcard .ar-p { font-family: var(--font-ar); font-size: 1.4rem; color: var(--gold); direction: rtl; }
+.pcard .fr-p { font-size: 0.73rem; color: var(--ink-dim); }
+
+/* ═══════════════════════════════════════════════════
+   LEGEND
+═══════════════════════════════════════════════════ */
+.legend {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  padding: 8px 12px; background: var(--bg-section);
+  border-radius: var(--r); border: 1px solid var(--border);
+  margin: 8px 0;
+}
+.leg { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--ink-light); }
+.ldot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+/* ═══════════════════════════════════════════════════
+   BIG NUMBER HIGHLIGHT
+═══════════════════════════════════════════════════ */
+.highlight-num {
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+/* ═══════════════════════════════════════════════════
+   DUEL / PLURIEL SECTION SPECIFICS
+═══════════════════════════════════════════════════ */
+.nombre-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin: 12px 0;
+  text-align: center;
+}
+.ng-head {
+  background: var(--ink);
+  color: #fff;
+  padding: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ng-head .ar { font-family: var(--font-ar); font-size: 1rem; color: #e8c96a; display: block; margin-top: 2px; }
+.ng-cell {
+  padding: 12px 8px;
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+.ng-cell:last-child { border-right: none; }
+.ng-ar { font-family: var(--font-ar); font-size: 1.6rem; color: var(--gold); direction: rtl; display: block; }
+.ng-tr { font-family: var(--font-mono); font-size: 0.72rem; color: var(--blue); display: block; margin-top: 2px; }
+.ng-fr { font-size: 0.8rem; color: var(--ink-dim); display: block; margin-top: 2px; }
+
+/* ═══════════════════════════════════════════════════
+   ANNEXE SECTION
+═══════════════════════════════════════════════════ */
+.annexe-schema {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin: 12px 0;
+}
+.annex-part {
+  flex: 1;
+  padding: 14px;
+  text-align: center;
+}
+.annex-part:first-child {
+  background: rgba(26,63,136,0.06);
+  border-right: 2px solid var(--border-strong);
+}
+.annex-part:last-child { background: rgba(26,107,60,0.06); }
+.annex-label { font-family: var(--font-mono); font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-dim); margin-bottom: 6px; }
+.annex-ar { font-family: var(--font-ar); font-size: 1.8rem; direction: rtl; display: block; margin-bottom: 4px; }
+.annex-rule { font-size: 0.8rem; color: var(--ink-light); }
+.annex-rule span { color: var(--accent); font-weight: bold; }
+.annex-arrow {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  color: var(--ink-dim);
+  font-size: 1.4rem;
+  background: var(--bg-section);
+  border-right: 1px solid var(--border);
+}
+
+/* ═══════════════════════════════════════════════════
+   DIVIDER
+═══════════════════════════════════════════════════ */
+.div { height: 1px; background: linear-gradient(to right, transparent, var(--border-strong) 30%, var(--border-strong) 70%, transparent); margin: 30px 0; }
+
+/* ═══════════════════════════════════════════════════
+   SUMMARY / MINI CARD STRIP
+═══════════════════════════════════════════════════ */
+.strip {
+  display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0;
+}
+.strip-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 8px 12px;
+  text-align: center;
+  background: var(--bg-warm);
+  flex: 1; min-width: 120px;
+}
+.strip-ar { font-family: var(--font-ar); font-size: 1.5rem; color: var(--gold); direction: rtl; display: block; }
+.strip-name { font-family: var(--font-mono); font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-dim); }
+.strip-role { font-size: 0.78rem; color: var(--ink-light); }
+
+/* ═══════════════════════════════════════════════════
+   PRINT
+═══════════════════════════════════════════════════ */
+@media print {
+  body { padding: 8mm 10mm; font-size: 9.5pt; max-width: none; }
+  .ch  { page-break-before: always; }
+  .ch:first-of-type { page-break-before: avoid; }
+  thead { display: table-header-group; }
+  tr, .card, .box, .fblock { page-break-inside: avoid; }
+  .toc { break-inside: avoid; }
+  a { color: var(--blue) !important; }
+  .cover { page-break-after: avoid; }
+  @page { margin: 12mm 10mm; }
+}
+
+@media (max-width: 720px) {
+  body { padding: 12px; }
+  .vgrid, .grid3, .grid4, .pgrid, .nombre-grid { grid-template-columns: 1fr 1fr; }
+  .grid2, .cmp { grid-template-columns: 1fr; }
+  .cmp-side:first-child { border-right: none; border-bottom: 1px solid var(--border-strong); }
+  .annexe-schema { flex-direction: column; }
+  .annex-arrow { padding: 8px; justify-content: center; border-right: none; border-bottom: 1px solid var(--border); }
+  .toc { column-count: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ COVER ══════════════════════════════════════════ -->
+<header class="cover">
+  <div class="cover-badge">L'Arabe Facile · larabefacile.fr · Niveau débutant</div>
+  <h1>Arabe pour Francophones<br><em>Fiche Complète</em></h1>
+  <p class="cover-sub">Lecture · Écriture · Grammaire · Conjugaison</p>
+  <div class="cover-ar">بِسْمِ اللهِ الرَّحْمَانِ الرَّحِيمِ</div>
+  <div class="cover-pills">
+    <span class="cover-pill">Alphabet 29 lettres</span>
+    <span class="cover-pill">Voyelles courtes & longues</span>
+    <span class="cover-pill">Singulier · Duel · Pluriel</span>
+    <span class="cover-pill">Annexé & Annexant</span>
+    <span class="cover-pill">Pronoms (12)</span>
+    <span class="cover-pill">Passé · Présent · Futur · Impératif</span>
+    <span class="cover-pill">Pronoms interrogatifs</span>
+    <span class="cover-pill">Rôles grammaticaux</span>
+  </div>
+</header>
+
+<!-- ══ TABLE OF CONTENTS ══════════════════════════════ -->
+<nav class="toc">
+  <div class="toc-title">Sommaire</div>
+  <a href="#voyelles"><span class="toc-n">§1</span> Les 3 voyelles courtes</a>
+  <a href="#alphabet"><span class="toc-n">§2</span> L'alphabet complet (29 lettres)</a>
+  <a href="#vl"><span class="toc-n">§3</span> Les voyelles longues</a>
+  <a href="#signes"><span class="toc-n">§4</span> Hamza · Soukoun · Tanwin · Chadda</a>
+  <a href="#article"><span class="toc-n">§5</span> Article أَلْ — Lunaires & Solaires</a>
+  <a href="#nombre"><span class="toc-n">§6</span> Singulier · Duel · Pluriel</a>
+  <a href="#annexe"><span class="toc-n">§7</span> L'Annexé & l'Annexant (Idafa)</a>
+  <a href="#defini"><span class="toc-n">§8</span> Défini & Indéfini</a>
+  <a href="#interrogatifs"><span class="toc-n">§9</span> Pronoms interrogatifs</a>
+  <a href="#roles"><span class="toc-n">§10</span> Rôles grammaticaux</a>
+  <a href="#intro-conj"><span class="toc-n">§11</span> Introduction à la conjugaison</a>
+  <a href="#pronoms"><span class="toc-n">§12</span> Les 12 pronoms personnels</a>
+  <a href="#passe"><span class="toc-n">§13</span> Le passé — الْفِعْلُ الْمَاضِي</a>
+  <a href="#present"><span class="toc-n">§14</span> Le présent — الْفِعْلُ الْمُضَارِعُ</a>
+  <a href="#futur"><span class="toc-n">§15</span> Le futur — سَ / سَوْفَ</a>
+  <a href="#imperatif"><span class="toc-n">§16</span> L'impératif — فِعْلُ الأَمْرِ</a>
+</nav>
+
+
+<!-- ████████████████████████████████████████████████
+     MODULE 1 — LIRE & ÉCRIRE
+████████████████████████████████████████████████ -->
+<div class="ch" id="m1">
+  <span class="ch-num">MODULE 01</span>
+  <h2>Lire et écrire l'arabe</h2>
+  <span class="ar-title">القراءة والكتابة</span>
+</div>
+
+<p>L'arabe s'écrit et se lit <strong>de droite à gauche</strong>. L'alphabet compte <strong>29 lettres</strong>. Chaque lettre a un son fixe — on lui ajoute une voyelle et on lit.</p>
+
+<!-- §1 VOYELLES COURTES ──────────────────────────── -->
+<div class="sh" id="voyelles">
+  <h3>§1 · Les 3 voyelles courtes</h3>
+  <span class="sh-tag">Base absolue</span>
+</div>
+
+<div class="vgrid">
+  <div class="vcard">
+    <span class="vsign">بَ</span>
+    <div class="vname">Fatha</div>
+    <div class="vsound">[a]</div>
+    <div class="vdesc">Trait court au-dessus</div>
+  </div>
+  <div class="vcard">
+    <span class="vsign">بِ</span>
+    <div class="vname">Kasra</div>
+    <div class="vsound">[i]</div>
+    <div class="vdesc">Trait court en dessous</div>
+  </div>
+  <div class="vcard">
+    <span class="vsign">بُ</span>
+    <div class="vname">Damma</div>
+    <div class="vsound">[ou]</div>
+    <div class="vdesc">Petit waw au-dessus</div>
+  </div>
+</div>
+
+<div class="fblock">
+  <div class="frow"><span class="far">ب</span><span class="fop">+</span><span class="far">ـَ</span><span class="fop">=</span><span class="fres">بَ</span><span class="ftr">[ba]</span></div>
+  <div class="frow"><span class="far">ب</span><span class="fop">+</span><span class="far">ـِ</span><span class="fop">=</span><span class="fres">بِ</span><span class="ftr">[bi]</span></div>
+  <div class="frow"><span class="far">ب</span><span class="fop">+</span><span class="far">ـُ</span><span class="fop">=</span><span class="fres">بُ</span><span class="ftr">[bou]</span></div>
+</div>
+
+<!-- §2 ALPHABET ──────────────────────────────────── -->
+<div class="sh" id="alphabet">
+  <h3>§2 · L'alphabet complet — 29 lettres</h3>
+  <span class="sh-tag">Référence</span>
+</div>
+
+<div class="legend">
+  <div class="leg"><div class="ldot" style="background:var(--gold)"></div>Isolée</div>
+  <div class="leg"><div class="ldot" style="background:var(--green)"></div>Initiale (début)</div>
+  <div class="leg"><div class="ldot" style="background:var(--blue)"></div>Médiane (milieu)</div>
+  <div class="leg"><div class="ldot" style="background:var(--accent2)"></div>Finale (fin)</div>
+  <div class="leg"><div class="ldot" style="background:var(--ink-dim)"></div>— = ne s'attache pas à droite <span class="ar" style="font-size:1em">ا د ذ ر ز و</span></div>
+</div>
+
+<div class="tw">
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2" style="text-align:left;padding-left:10px">Lettre / Son</th>
+      <th colspan="4" class="th-green">Positions dans le mot</th>
+      <th colspan="3" class="th-gold cd">Voyelles courtes</th>
+      <th colspan="3" class="th-blue cd">Voyelles longues</th>
+    </tr>
+    <tr>
+      <th class="th-green">Isolée</th><th class="th-green">Ini.</th><th class="th-green">Méd.</th><th class="th-green">Fin.</th>
+      <th class="th-gold cd">[a]</th><th class="th-gold">[i]</th><th class="th-gold">[ou]</th>
+      <th class="th-blue cd">[aa]</th><th class="th-blue">[ii]</th><th class="th-blue">[uu]</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Ba</strong> <span class="ttr">b</span></td><td class="tar">ب</td><td class="tar-g">بـ</td><td class="tar-b">ـبـ</td><td class="tar-p">ـب</td><td class="tar cd" style="font-size:1.1rem">بَ</td><td class="tar" style="font-size:1.1rem">بِ</td><td class="tar" style="font-size:1.1rem">بُ</td><td class="tar cd" style="font-size:1.1rem">بَا</td><td class="tar" style="font-size:1.1rem">بِي</td><td class="tar" style="font-size:1.1rem">بُو</td></tr>
+    <tr><td><strong>Ta</strong> <span class="ttr">t</span></td><td class="tar">ت</td><td class="tar-g">تـ</td><td class="tar-b">ـتـ</td><td class="tar-p">ـت</td><td class="tar cd" style="font-size:1.1rem">تَ</td><td class="tar" style="font-size:1.1rem">تِ</td><td class="tar" style="font-size:1.1rem">تُ</td><td class="tar cd" style="font-size:1.1rem">تَا</td><td class="tar" style="font-size:1.1rem">تِي</td><td class="tar" style="font-size:1.1rem">تُو</td></tr>
+    <tr><td><strong>Tha</strong> <span class="ttr">th</span></td><td class="tar">ث</td><td class="tar-g">ثـ</td><td class="tar-b">ـثـ</td><td class="tar-p">ـث</td><td class="tar cd" style="font-size:1.1rem">ثَ</td><td class="tar" style="font-size:1.1rem">ثِ</td><td class="tar" style="font-size:1.1rem">ثُ</td><td class="tar cd" style="font-size:1.1rem">ثَا</td><td class="tar" style="font-size:1.1rem">ثِي</td><td class="tar" style="font-size:1.1rem">ثُو</td></tr>
+    <tr><td><strong>Jim</strong> <span class="ttr">j</span></td><td class="tar">ج</td><td class="tar-g">جـ</td><td class="tar-b">ـجـ</td><td class="tar-p">ـج</td><td class="tar cd" style="font-size:1.1rem">جَ</td><td class="tar" style="font-size:1.1rem">جِ</td><td class="tar" style="font-size:1.1rem">جُ</td><td class="tar cd" style="font-size:1.1rem">جَا</td><td class="tar" style="font-size:1.1rem">جِي</td><td class="tar" style="font-size:1.1rem">جُو</td></tr>
+    <tr><td><strong>Ha</strong> <span class="ttr">hh</span></td><td class="tar">ح</td><td class="tar-g">حـ</td><td class="tar-b">ـحـ</td><td class="tar-p">ـح</td><td class="tar cd" style="font-size:1.1rem">حَ</td><td class="tar" style="font-size:1.1rem">حِ</td><td class="tar" style="font-size:1.1rem">حُ</td><td class="tar cd" style="font-size:1.1rem">حَا</td><td class="tar" style="font-size:1.1rem">حِي</td><td class="tar" style="font-size:1.1rem">حُو</td></tr>
+    <tr><td><strong>Kha</strong> <span class="ttr">kh</span></td><td class="tar">خ</td><td class="tar-g">خـ</td><td class="tar-b">ـخـ</td><td class="tar-p">ـخ</td><td class="tar cd" style="font-size:1.1rem">خَ</td><td class="tar" style="font-size:1.1rem">خِ</td><td class="tar" style="font-size:1.1rem">خُ</td><td class="tar cd" style="font-size:1.1rem">خَا</td><td class="tar" style="font-size:1.1rem">خِي</td><td class="tar" style="font-size:1.1rem">خُو</td></tr>
+    <tr style="background:rgba(0,0,0,0.025)"><td><strong>Dal ★</strong> <span class="ttr">d</span></td><td class="tar">د</td><td class="tna">—</td><td class="tar-b">ـد</td><td class="tar-p">ـد</td><td class="tar cd" style="font-size:1.1rem">دَ</td><td class="tar" style="font-size:1.1rem">دِ</td><td class="tar" style="font-size:1.1rem">دُ</td><td class="tar cd" style="font-size:1.1rem">دَا</td><td class="tar" style="font-size:1.1rem">دِي</td><td class="tar" style="font-size:1.1rem">دُو</td></tr>
+    <tr style="background:rgba(0,0,0,0.025)"><td><strong>Dhal ★</strong> <span class="ttr">dh</span></td><td class="tar">ذ</td><td class="tna">—</td><td class="tar-b">ـذ</td><td class="tar-p">ـذ</td><td class="tar cd" style="font-size:1.1rem">ذَ</td><td class="tar" style="font-size:1.1rem">ذِ</td><td class="tar" style="font-size:1.1rem">ذُ</td><td class="tar cd" style="font-size:1.1rem">ذَا</td><td class="tar" style="font-size:1.1rem">ذِي</td><td class="tar" style="font-size:1.1rem">ذُو</td></tr>
+    <tr style="background:rgba(0,0,0,0.025)"><td><strong>Ra ★</strong> <span class="ttr">r</span></td><td class="tar">ر</td><td class="tna">—</td><td class="tar-b">ـر</td><td class="tar-p">ـر</td><td class="tar cd" style="font-size:1.1rem">رَ</td><td class="tar" style="font-size:1.1rem">رِ</td><td class="tar" style="font-size:1.1rem">رُ</td><td class="tar cd" style="font-size:1.1rem">رَا</td><td class="tar" style="font-size:1.1rem">رِي</td><td class="tar" style="font-size:1.1rem">رُو</td></tr>
+    <tr style="background:rgba(0,0,0,0.025)"><td><strong>Zay ★</strong> <span class="ttr">z</span></td><td class="tar">ز</td><td class="tna">—</td><td class="tar-b">ـز</td><td class="tar-p">ـز</td><td class="tar cd" style="font-size:1.1rem">زَ</td><td class="tar" style="font-size:1.1rem">زِ</td><td class="tar" style="font-size:1.1rem">زُ</td><td class="tar cd" style="font-size:1.1rem">زَا</td><td class="tar" style="font-size:1.1rem">زِي</td><td class="tar" style="font-size:1.1rem">زُو</td></tr>
+    <tr><td><strong>Sin</strong> <span class="ttr">s</span></td><td class="tar">س</td><td class="tar-g">سـ</td><td class="tar-b">ـسـ</td><td class="tar-p">ـس</td><td class="tar cd" style="font-size:1.1rem">سَ</td><td class="tar" style="font-size:1.1rem">سِ</td><td class="tar" style="font-size:1.1rem">سُ</td><td class="tar cd" style="font-size:1.1rem">سَا</td><td class="tar" style="font-size:1.1rem">سِي</td><td class="tar" style="font-size:1.1rem">سُو</td></tr>
+    <tr><td><strong>Chin</strong> <span class="ttr">ch</span></td><td class="tar">ش</td><td class="tar-g">شـ</td><td class="tar-b">ـشـ</td><td class="tar-p">ـش</td><td class="tar cd" style="font-size:1.1rem">شَ</td><td class="tar" style="font-size:1.1rem">شِ</td><td class="tar" style="font-size:1.1rem">شُ</td><td class="tar cd" style="font-size:1.1rem">شَا</td><td class="tar" style="font-size:1.1rem">شِي</td><td class="tar" style="font-size:1.1rem">شُو</td></tr>
+    <tr><td><strong>Sad</strong> <span class="ttr">ṣ emp.</span></td><td class="tar">ص</td><td class="tar-g">صـ</td><td class="tar-b">ـصـ</td><td class="tar-p">ـص</td><td class="tar cd" style="font-size:1.1rem">صَ</td><td class="tar" style="font-size:1.1rem">صِ</td><td class="tar" style="font-size:1.1rem">صُ</td><td class="tar cd" style="font-size:1.1rem">صَا</td><td class="tar" style="font-size:1.1rem">صِي</td><td class="tar" style="font-size:1.1rem">صُو</td></tr>
+    <tr><td><strong>Dad</strong> <span class="ttr">ḍ emp.</span></td><td class="tar">ض</td><td class="tar-g">ضـ</td><td class="tar-b">ـضـ</td><td class="tar-p">ـض</td><td class="tar cd" style="font-size:1.1rem">ضَ</td><td class="tar" style="font-size:1.1rem">ضِ</td><td class="tar" style="font-size:1.1rem">ضُ</td><td class="tar cd" style="font-size:1.1rem">ضَا</td><td class="tar" style="font-size:1.1rem">ضِي</td><td class="tar" style="font-size:1.1rem">ضُو</td></tr>
+    <tr><td><strong>Tta</strong> <span class="ttr">ṭ emp.</span></td><td class="tar">ط</td><td class="tar-g">طـ</td><td class="tar-b">ـطـ</td><td class="tar-p">ـط</td><td class="tar cd" style="font-size:1.1rem">طَ</td><td class="tar" style="font-size:1.1rem">طِ</td><td class="tar" style="font-size:1.1rem">طُ</td><td class="tar cd" style="font-size:1.1rem">طَا</td><td class="tar" style="font-size:1.1rem">طِي</td><td class="tar" style="font-size:1.1rem">طُو</td></tr>
+    <tr><td><strong>Dhha</strong> <span class="ttr">ẓ emp.</span></td><td class="tar">ظ</td><td class="tar-g">ظـ</td><td class="tar-b">ـظـ</td><td class="tar-p">ـظ</td><td class="tar cd" style="font-size:1.1rem">ظَ</td><td class="tar" style="font-size:1.1rem">ظِ</td><td class="tar" style="font-size:1.1rem">ظُ</td><td class="tar cd" style="font-size:1.1rem">ظَا</td><td class="tar" style="font-size:1.1rem">ظِي</td><td class="tar" style="font-size:1.1rem">ظُو</td></tr>
+    <tr><td><strong>'Ayn</strong> <span class="ttr">'</span></td><td class="tar">ع</td><td class="tar-g">عـ</td><td class="tar-b">ـعـ</td><td class="tar-p">ـع</td><td class="tar cd" style="font-size:1.1rem">عَ</td><td class="tar" style="font-size:1.1rem">عِ</td><td class="tar" style="font-size:1.1rem">عُ</td><td class="tar cd" style="font-size:1.1rem">عَا</td><td class="tar" style="font-size:1.1rem">عِي</td><td class="tar" style="font-size:1.1rem">عُو</td></tr>
+    <tr><td><strong>Ghayn</strong> <span class="ttr">gh</span></td><td class="tar">غ</td><td class="tar-g">غـ</td><td class="tar-b">ـغـ</td><td class="tar-p">ـغ</td><td class="tar cd" style="font-size:1.1rem">غَ</td><td class="tar" style="font-size:1.1rem">غِ</td><td class="tar" style="font-size:1.1rem">غُ</td><td class="tar cd" style="font-size:1.1rem">غَا</td><td class="tar" style="font-size:1.1rem">غِي</td><td class="tar" style="font-size:1.1rem">غُو</td></tr>
+    <tr><td><strong>Fa</strong> <span class="ttr">f</span></td><td class="tar">ف</td><td class="tar-g">فـ</td><td class="tar-b">ـفـ</td><td class="tar-p">ـف</td><td class="tar cd" style="font-size:1.1rem">فَ</td><td class="tar" style="font-size:1.1rem">فِ</td><td class="tar" style="font-size:1.1rem">فُ</td><td class="tar cd" style="font-size:1.1rem">فَا</td><td class="tar" style="font-size:1.1rem">فِي</td><td class="tar" style="font-size:1.1rem">فُو</td></tr>
+    <tr><td><strong>Qaf</strong> <span class="ttr">q</span></td><td class="tar">ق</td><td class="tar-g">قـ</td><td class="tar-b">ـقـ</td><td class="tar-p">ـق</td><td class="tar cd" style="font-size:1.1rem">قَ</td><td class="tar" style="font-size:1.1rem">قِ</td><td class="tar" style="font-size:1.1rem">قُ</td><td class="tar cd" style="font-size:1.1rem">قَا</td><td class="tar" style="font-size:1.1rem">قِي</td><td class="tar" style="font-size:1.1rem">قُو</td></tr>
+    <tr><td><strong>Kaf</strong> <span class="ttr">k</span></td><td class="tar">ك</td><td class="tar-g">كـ</td><td class="tar-b">ـكـ</td><td class="tar-p">ـك</td><td class="tar cd" style="font-size:1.1rem">كَ</td><td class="tar" style="font-size:1.1rem">كِ</td><td class="tar" style="font-size:1.1rem">كُ</td><td class="tar cd" style="font-size:1.1rem">كَا</td><td class="tar" style="font-size:1.1rem">كِي</td><td class="tar" style="font-size:1.1rem">كُو</td></tr>
+    <tr><td><strong>Lam</strong> <span class="ttr">l</span></td><td class="tar">ل</td><td class="tar-g">لـ</td><td class="tar-b">ـلـ</td><td class="tar-p">ـل</td><td class="tar cd" style="font-size:1.1rem">لَ</td><td class="tar" style="font-size:1.1rem">لِ</td><td class="tar" style="font-size:1.1rem">لُ</td><td class="tar cd" style="font-size:1.1rem">لَا</td><td class="tar" style="font-size:1.1rem">لِي</td><td class="tar" style="font-size:1.1rem">لُو</td></tr>
+    <tr><td><strong>Mim</strong> <span class="ttr">m</span></td><td class="tar">م</td><td class="tar-g">مـ</td><td class="tar-b">ـمـ</td><td class="tar-p">ـم</td><td class="tar cd" style="font-size:1.1rem">مَ</td><td class="tar" style="font-size:1.1rem">مِ</td><td class="tar" style="font-size:1.1rem">مُ</td><td class="tar cd" style="font-size:1.1rem">مَا</td><td class="tar" style="font-size:1.1rem">مِي</td><td class="tar" style="font-size:1.1rem">مُو</td></tr>
+    <tr><td><strong>Noun</strong> <span class="ttr">n</span></td><td class="tar">ن</td><td class="tar-g">نـ</td><td class="tar-b">ـنـ</td><td class="tar-p">ـن</td><td class="tar cd" style="font-size:1.1rem">نَ</td><td class="tar" style="font-size:1.1rem">نِ</td><td class="tar" style="font-size:1.1rem">نُ</td><td class="tar cd" style="font-size:1.1rem">نَا</td><td class="tar" style="font-size:1.1rem">نِي</td><td class="tar" style="font-size:1.1rem">نُو</td></tr>
+    <tr><td><strong>Ha</strong> <span class="ttr">h</span></td><td class="tar">هـ</td><td class="tar-g">هـ</td><td class="tar-b">ـهـ</td><td class="tar-p">ـه</td><td class="tar cd" style="font-size:1.1rem">هَ</td><td class="tar" style="font-size:1.1rem">هِ</td><td class="tar" style="font-size:1.1rem">هُ</td><td class="tar cd" style="font-size:1.1rem">هَا</td><td class="tar" style="font-size:1.1rem">هِي</td><td class="tar" style="font-size:1.1rem">هُو</td></tr>
+    <tr style="background:rgba(0,0,0,0.025)"><td><strong>Waw ★</strong> <span class="ttr">w / [uu]</span></td><td class="tar">و</td><td class="tna">—</td><td class="tar-b">ـو</td><td class="tar-p">ـو</td><td class="tar cd" style="font-size:1.1rem">وَ</td><td class="tar" style="font-size:1.1rem">وِ</td><td class="tar" style="font-size:1.1rem">وُ</td><td class="tar cd" style="font-size:1.1rem">وَا</td><td class="tar" style="font-size:1.1rem">وِي</td><td class="tar" style="font-size:1.1rem">وُو</td></tr>
+    <tr><td><strong>Ya</strong> <span class="ttr">y / [ii]</span></td><td class="tar">ي</td><td class="tar-g">يـ</td><td class="tar-b">ـيـ</td><td class="tar-p">ـي</td><td class="tar cd" style="font-size:1.1rem">يَ</td><td class="tar" style="font-size:1.1rem">يِ</td><td class="tar" style="font-size:1.1rem">يُ</td><td class="tar cd" style="font-size:1.1rem">يَا</td><td class="tar" style="font-size:1.1rem">يِي</td><td class="tar" style="font-size:1.1rem">يُو</td></tr>
+    <tr style="background:rgba(0,0,0,0.025)"><td><strong>Alif ★</strong> <span class="ttr">[aa] / support</span></td><td class="tar">ا</td><td class="tna" colspan="3" style="text-align:left">Ne commence jamais seul → Hamza</td><td class="tna cd">—</td><td class="tna">—</td><td class="tna">—</td><td class="tar cd" style="font-size:1.1rem">ـَا</td><td class="tna">—</td><td class="tna">—</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- §3 VOYELLES LONGUES ──────────────────────────── -->
+<div class="sh" id="vl">
+  <h3>§3 · Les voyelles longues</h3>
+  <span class="sh-tag">×2 durée</span>
+</div>
+
+<div class="tw">
+<table>
+  <thead><tr><th>Voyelle courte</th><th>+ Lettre</th><th>Résultat</th><th>Son</th><th>Durée</th></tr></thead>
+  <tbody>
+    <tr><td><span class="ar">ـَ</span> Fatha [a]</td><td><span class="ar">ا</span> Alif</td><td class="tar">بَا</td><td class="ttr">[baa]</td><td>2 temps</td></tr>
+    <tr><td><span class="ar">ـِ</span> Kasra [i]</td><td><span class="ar">ي</span> Ya</td><td class="tar">بِي</td><td class="ttr">[bii]</td><td>2 temps</td></tr>
+    <tr><td><span class="ar">ـُ</span> Damma [ou]</td><td><span class="ar">و</span> Waw</td><td class="tar">بُو</td><td class="ttr">[buu]</td><td>2 temps</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box warn">
+  <div class="box-label">⚠ La prolongation change le sens !</div>
+  <p>Exemple : <span class="ar">الرَّحِم</span> <span class="ttr">[ar-raḥim]</span> = l'utérus &nbsp;≠&nbsp; <span class="ar">الرَّحِيم</span> <span class="ttr">[ar-raḥiim]</span> = le Miséricordieux. La seule différence : le [i] long avec <span class="ar">ي</span>.</p>
+</div>
+
+<!-- §4 SIGNES SPÉCIAUX ───────────────────────────── -->
+<div class="sh" id="signes">
+  <h3>§4 · Hamza · Soukoun · Tanwin · Chadda</h3>
+  <span class="sh-tag">Signes spéciaux</span>
+</div>
+
+<div class="tw">
+<table>
+  <thead><tr><th>Signe</th><th>Nom</th><th>Rôle</th><th>Son</th><th>Exemple</th><th>Lecture</th></tr></thead>
+  <tbody>
+    <tr><td class="tar" style="font-size:1.2rem">أَ إِ ؤ ئ ء</td><td><strong>Hamza</strong></td><td>Son de voyelle pure (sans consonne devant). 5 formes selon position.</td><td class="ttr">[a], [i], [ou]</td><td class="tar">أَكَلَ</td><td class="ttr">akala</td></tr>
+    <tr><td class="tar" style="font-size:1.6rem">بْ</td><td><strong>Soukoun ْ</strong></td><td>Cercle au-dessus = consonne seule, <em>sans voyelle</em>.</td><td class="ttr">consonne nue</td><td class="tar">مَكْتَبٌ</td><td class="ttr">maktaboun</td></tr>
+    <tr><td class="tar" style="font-size:1.4rem">ً ٍ ٌ</td><td><strong>Tanwin</strong></td><td>"n" final qu'on entend mais n'écrit pas. Marque le nom <em>indéfini</em>. On double le signe de voyelle finale.</td><td class="ttr">[an/in/oun]</td><td class="tar">كِتَابٌ</td><td class="ttr">kitaaboun</td></tr>
+    <tr><td class="tar" style="font-size:1.6rem">بّ</td><td><strong>Chadda ّ</strong></td><td>Dédoublement = 1ʳᵉ lettre (soukoun) + 2ᵉ lettre (avec voyelle).</td><td class="ttr">[bb], [ss]…</td><td class="tar">أَبَّا</td><td class="ttr">abbaa</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- §5 ARTICLE ───────────────────────────────────── -->
+<div class="sh" id="article">
+  <h3>§5 · L'article أَلْ — Lettres lunaires & solaires</h3>
+  <span class="sh-tag">Défini</span>
+</div>
+
+<div class="tw">
+<table>
+  <thead><tr><th>Type</th><th>Lettres (14)</th><th>Prononciation de أَلْ</th><th>Exemple</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>🌙 <strong>Lunaires</strong></td>
+      <td style="font-family:var(--font-ar);font-size:1.3rem;direction:rtl;color:var(--gold)">ب ج ح خ ع غ ف ق ك م هـ و ي ء</td>
+      <td>Soukoun sur le Lam → <span class="ttr">al-…</span> (le L se prononce)</td>
+      <td><span class="ar">الْقَمَرُ</span> <span class="ttr">[al-qamar]</span> la lune</td>
+    </tr>
+    <tr>
+      <td>☀ <strong>Solaires</strong></td>
+      <td style="font-family:var(--font-ar);font-size:1.3rem;direction:rtl;color:var(--gold)">ت ث د ذ ر ز س ش ص ض ط ظ ل ن</td>
+      <td>Chadda sur la 1ʳᵉ lettre → <span class="ttr">a[x][x]-…</span> (le L muet)</td>
+      <td><span class="ar">الشَّمْسُ</span> <span class="ttr">[ash-shams]</span> le soleil</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box tip">
+  <div class="box-label">💡 Mémo</div>
+  <p>Le <strong>soleil</strong> (شَمْس) commence par une lettre solaire → il "avale" le L. La <strong>lune</strong> (قَمَر) commence par une lunaire → le L reste.</p>
+</div>
+
+<div class="div"></div>
+
+<!-- ████████████████████████████████████████████████
+     MODULE 2 — GRAMMAIRE DE BASE
+████████████████████████████████████████████████ -->
+<div class="ch" id="m2">
+  <span class="ch-num">MODULE 02</span>
+  <h2>Grammaire de base</h2>
+  <span class="ar-title">القواعد الأساسية</span>
+</div>
+
+<!-- §6 SINGULIER · DUEL · PLURIEL ───────────────── -->
+<div class="sh" id="nombre">
+  <h3>§6 · Singulier · Duel · Pluriel</h3>
+  <span class="sh-tag">الْمُفْرَدُ · الْمُثَنَّى · الْجَمْعُ</span>
+</div>
+
+<div class="box info">
+  <div class="box-label">ℹ Spécificité de l'arabe</div>
+  <p>En arabe, le <strong>pluriel commence à 3</strong>. Entre 1 et 3 existe une forme unique : le <em>duel</em>. Cette forme grammaticale n'existe pas en français.</p>
+</div>
+
+<div class="nombre-grid">
+  <div class="ng-head">Singulier<div class="ar">الْمُفْرَدُ</div></div>
+  <div class="ng-head">Duel<div class="ar">الْمُثَنَّى</div></div>
+  <div class="ng-head">Pluriel<div class="ar">الْجَمْعُ</div></div>
+  <div class="ng-cell">
+    <span class="ng-ar">كِتَابٌ</span>
+    <span class="ng-tr">kitaaboun</span>
+    <span class="ng-fr">un livre (1 élément)</span>
+  </div>
+  <div class="ng-cell">
+    <span class="ng-ar">كِتَابَانِ</span>
+    <span class="ng-tr">kitaabaani</span>
+    <span class="ng-fr">deux livres (exactement 2)</span>
+  </div>
+  <div class="ng-cell">
+    <span class="ng-ar">كُتُبٌ</span>
+    <span class="ng-tr">kutuboun</span>
+    <span class="ng-fr">des livres (3 et plus)</span>
+  </div>
+</div>
+
+<p><strong>Formation du duel</strong> — on ajoute 2 suffixes selon la fonction :</p>
+
+<div class="tw">
+<table>
+  <thead><tr><th>Fonction</th><th>Suffixe</th><th>Exemple</th><th>Lecture</th></tr></thead>
+  <tbody>
+    <tr><td>Sujet (فاعل)</td><td class="tar">ـَانِ</td><td class="tar">كِتَابَانِ</td><td class="ttr">kitaabaani</td></tr>
+    <tr><td>Complément (مفعول به)</td><td class="tar">ـَيْنِ</td><td class="tar">كِتَابَيْنِ</td><td class="ttr">kitaabaini</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p><strong>Les 3 types de pluriel :</strong></p>
+
+<div class="tw">
+<table>
+  <thead><tr><th>Type</th><th>Nom arabe</th><th>Formation</th><th>Exemples</th><th>Pour</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>Pluriel masc. sain</strong></td>
+      <td class="tar" style="font-size:1.1rem">جَمْعُ الْمُذَكَّرِ السَّالِمُ</td>
+      <td>+ <span class="ar">ونَ</span> (sujet) / <span class="ar">يْنَ</span> (complément)</td>
+      <td class="tar" style="font-size:1.1rem">مُسْلِمُونَ · مُسْلِمِينَ</td>
+      <td>Masc. doué de raison (sans ة)</td>
+    </tr>
+    <tr>
+      <td><strong>Pluriel fém. sain</strong></td>
+      <td class="tar" style="font-size:1.1rem">جَمْعُ الْمُؤَنَّثِ السَّالِمُ</td>
+      <td>Retirer ة + ajouter <span class="ar">اتٌ</span></td>
+      <td class="tar" style="font-size:1.1rem">مُسْلِمَةٌ → مُسْلِمَاتٌ</td>
+      <td>Noms féminins principalement</td>
+    </tr>
+    <tr>
+      <td><strong>Pluriel brisé</strong></td>
+      <td class="tar" style="font-size:1.1rem">جَمْعُ التَّكْسِيرِ</td>
+      <td>Forme irrégulière, structure interne modifiée</td>
+      <td class="tar" style="font-size:1.1rem">كِتَابٌ → كُتُبٌ</td>
+      <td>Masc. et fém., à apprendre par cœur</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box note">
+  <div class="box-label">📌 Pluriel masc. sain — attention au ن !</div>
+  <p>Dans une construction <strong>annexée</strong> (voir §7), le <span class="ar" style="font-size:1.1em">ن</span> final du pluriel masculin sain <strong>disparaît</strong> : <span class="ar">مُدَرِّسُو الْمَدْرَسَةِ</span> (les professeurs de l'école).</p>
+</div>
+
+<!-- §7 ANNEXÉ & ANNEXANT ─────────────────────────── -->
+<div class="sh" id="annexe">
+  <h3>§7 · L'Annexé & l'Annexant — الْمُضَافُ وَالْمُضَافُ إِلَيْهِ</h3>
+  <span class="sh-tag">Idafa / Construction génitale</span>
+</div>
+
+<p>Cette structure (appelée <em>idafa</em> en arabe) exprime la <strong>possession</strong> ("X de Y") ou la <strong>composition</strong> ("X en Y"). L'ordre est toujours : <strong>possédé → possesseur</strong>.</p>
+
+<div class="annexe-schema">
+  <div class="annex-part">
+    <div class="annex-label">Élément 1 · L'Annexé (le possédé)</div>
+    <span class="annex-ar" style="color:var(--blue)">الْمُضَافُ</span>
+    <div class="annex-rule"><span>Règles strictes :</span><br>
+      ❌ Pas de article أَلْ<br>
+      ❌ Pas de tanwin<br>
+      ❌ Perd le ن (duel & pluriel masc.)
+    </div>
+  </div>
+  <div class="annex-arrow">→</div>
+  <div class="annex-part">
+    <div class="annex-label">Élément 2 · L'Annexant (le possesseur)</div>
+    <span class="annex-ar" style="color:var(--green)">الْمُضَافُ إِلَيْهِ</span>
+    <div class="annex-rule"><span>Règles :</span><br>
+      ✅ Prend une <strong>kasra</strong> à la fin<br>
+      ✅ Peut être défini ou indéfini<br>
+      ✅ Détermine toute la construction
+    </div>
+  </div>
+</div>
+
+<div class="tw">
+<table>
+  <thead><tr><th>Exemple arabe</th><th>Lecture</th><th>Traduction</th><th>Type</th></tr></thead>
+  <tbody>
+    <tr><td class="tar">سَيَّارَةُ الْأُسْتَاذِ</td><td class="ttr">sayyaaratu-l-ustaadhi</td><td>La voiture du professeur</td><td>Possession · annexant <strong>défini</strong></td></tr>
+    <tr><td class="tar">سَيَّارَةُ أُسْتَاذٍ</td><td class="ttr">sayyaaratu ustaadhin</td><td>La voiture d'un professeur</td><td>Possession · annexant <strong>indéfini</strong></td></tr>
+    <tr><td class="tar">بَابُ الْخَشَبِ</td><td class="ttr">baabu-l-khashaabi</td><td>La porte en bois</td><td>Composition / matière</td></tr>
+    <tr><td class="tar">كِتَابُ اللهِ</td><td class="ttr">kitaabu-llaahi</td><td>Le livre d'Allah</td><td>Possession</td></tr>
+    <tr><td class="tar">سَيَّارَتَا الْأُسْتَاذِ</td><td class="ttr">sayyaarataa-l-ustaadhi</td><td>Les 2 voitures du professeur</td><td>Duel → ن retiré de تَانِ</td></tr>
+    <tr><td class="tar">مُدَرِّسُو الْمَدْرَسَةِ</td><td class="ttr">mudarrisuu-l-madrasati</td><td>Les professeurs de l'école</td><td>Plur. masc. sain → ن retiré</td></tr>
+    <tr><td class="tar">بَيْتُ اللهِ</td><td class="ttr">baytu-llaahi</td><td>La maison d'Allah (la Mecque)</td><td>Possession</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box warn">
+  <div class="box-label">⚠ Règle clé — L'annexé est toujours sans أَلْ et sans tanwin</div>
+  <p>Si le mot est annexé (<strong>مُضَاف</strong>), il perd obligatoirement son article et son tanwin. Ex : <span class="ar">كِتَابٌ</span> (un livre) devient <span class="ar">كِتَابُ</span> dans <span class="ar">كِتَابُ الطَّالِبِ</span> (le livre de l'étudiant).</p>
+</div>
+
+<!-- §8 DÉFINI / INDÉFINI ──────────────────────────── -->
+<div class="sh" id="defini">
+  <h3>§8 · Défini & Indéfini</h3>
+  <span class="sh-tag">النَّكِرَةُ · الْمَعْرِفَةُ</span>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <div class="card-label">Indéfini — النَّكِرَةُ</div>
+    <span class="card-ar">كِتَابٌ</span>
+    <div class="card-tr">[kitaaboun]</div>
+    <div class="card-fr">un livre (quelconque) — tanwin présent</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Défini — الْمَعْرِفَةُ</div>
+    <span class="card-ar">الْكِتَابُ</span>
+    <div class="card-tr">[al-kitaabu]</div>
+    <div class="card-fr">le livre (précis) — article أَلْ + pas de tanwin</div>
+  </div>
+</div>
+
+<p><strong>Passage indéfini → défini :</strong> ajouter أَلْ + retirer le tanwin + appliquer la règle lunaire/solaire.</p>
+
+<p>On utilise le défini quand le nom est :</p>
+<div class="grid3">
+  <div class="card"><div class="card-label">Règle 1</div><strong>Déjà mentionné</strong> dans la conversation.</div>
+  <div class="card"><div class="card-label">Règle 2</div><strong>Présent physiquement</strong> dans la situation.</div>
+  <div class="card"><div class="card-label">Règle 3</div><strong>Sous-entendu logique</strong> dans le contexte.</div>
+</div>
+
+<!-- §9 PRONOMS INTERROGATIFS ───────────────────────── -->
+<div class="sh" id="interrogatifs">
+  <h3>§9 · Les pronoms interrogatifs</h3>
+  <span class="sh-tag">أَدَوَاتُ الاِسْتِفْهَامِ</span>
+</div>
+
+<div class="tw">
+<table>
+  <thead><tr><th>Arabe</th><th>Lecture</th><th>Traduction</th><th>Utilisation</th></tr></thead>
+  <tbody>
+    <tr><td class="tar">مَنْ ؟</td><td class="ttr">man ?</td><td><strong>Qui ?</strong></td><td>Êtres doués de raison</td></tr>
+    <tr><td class="tar">مَا ؟</td><td class="ttr">maa ?</td><td><strong>Que ? / Quel ?</strong></td><td>Devant un <em>nom</em></td></tr>
+    <tr><td class="tar">مَاذَا ؟</td><td class="ttr">maadha ?</td><td><strong>Qu'est-ce que ?</strong></td><td>Devant un <em>verbe</em></td></tr>
+    <tr><td class="tar">لِمَاذَا ؟</td><td class="ttr">limaadha ?</td><td><strong>Pourquoi ?</strong></td><td>La cause</td></tr>
+    <tr><td class="tar">كَيْفَ ؟</td><td class="ttr">kayfa ?</td><td><strong>Comment ?</strong></td><td>La manière / l'état</td></tr>
+    <tr><td class="tar">مَتَى ؟</td><td class="ttr">mataa ?</td><td><strong>Quand ?</strong></td><td>Le temps</td></tr>
+    <tr><td class="tar">أَيْنَ ؟</td><td class="ttr">ayna ?</td><td><strong>Où ?</strong></td><td>Le lieu</td></tr>
+    <tr><td class="tar">كَمْ ؟</td><td class="ttr">kam ?</td><td><strong>Combien ?</strong></td><td>La quantité / le nombre</td></tr>
+    <tr><td class="tar">أَيُّ ؟</td><td class="ttr">ayyu ?</td><td><strong>Quel ? (précis)</strong></td><td>Choisir parmi un ensemble</td></tr>
+    <tr><td class="tar">هَلْ ؟</td><td class="ttr">hal ?</td><td><strong>Est-ce que ?</strong></td><td>Question fermée oui/non (standard)</td></tr>
+    <tr><td class="tar">أَ ؟</td><td class="ttr">a ?</td><td><strong>Est-ce que ?</strong></td><td>Avec négation ou أَمْ (ou bien)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box info">
+  <div class="box-label">💬 Exemple de phrase enrichie avec les interrogatifs</div>
+  <p>Verbe de base : <span class="ar">يَدْرُسُ</span> (il étudie)<br>
+  مَنْ → <span class="ar">الطَّالِبُ</span> · مَاذَا → <span class="ar">اللُّغَةَ الْعَرَبِيَّةَ</span> · كَيْفَ → <span class="ar">بِنَشَاطٍ</span><br>
+  Résultat : <span class="ar">يَدْرُسُ الطَّالِبُ اللُّغَةَ الْعَرَبِيَّةَ بِنَشَاطٍ</span><br>
+  <em>"L'étudiant étudie la langue arabe avec enthousiasme."</em></p>
+</div>
+
+<!-- §10 RÔLES GRAMMATICAUX ──────────────────────── -->
+<div class="sh" id="roles">
+  <h3>§10 · Rôles grammaticaux & voyelles finales</h3>
+  <span class="sh-tag">Déclinaison</span>
+</div>
+
+<p>En arabe, la <strong>voyelle finale</strong> d'un nom change selon son rôle dans la phrase.</p>
+
+<div class="tw">
+<table>
+  <thead><tr><th>Rôle</th><th>Nom arabe</th><th>Voyelle finale</th><th>Question</th><th>Exemple</th><th>Lecture</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>Sujet</strong><br>(fait l'action)</td>
+      <td class="tar" style="font-size:1.1rem">الْفَاعِلُ</td>
+      <td style="color:var(--green);font-weight:700;font-size:1.1rem">Damma ـُ</td>
+      <td class="tar">مَنْ ؟</td>
+      <td class="tar">جَاءَ الطَّالِبُ</td>
+      <td class="ttr">jaa'a-t-taalib<strong>u</strong></td>
+    </tr>
+    <tr>
+      <td><strong>COD</strong><br>(subit l'action)</td>
+      <td class="tar" style="font-size:1.1rem">الْمَفْعُولُ بِهِ</td>
+      <td style="color:var(--accent);font-weight:700;font-size:1.1rem">Fatha ـَ</td>
+      <td class="tar">مَاذَا ؟</td>
+      <td class="tar">كَتَبَ الدَّرْسَ</td>
+      <td class="ttr">kataba-d-dars<strong>a</strong></td>
+    </tr>
+    <tr>
+      <td><strong>Circonstanciel<br>de manière</strong></td>
+      <td class="tar" style="font-size:1.1rem">الْحَالُ</td>
+      <td style="color:var(--accent);font-weight:700;font-size:1.1rem">Fatha ـَ</td>
+      <td class="tar">كَيْفَ ؟</td>
+      <td class="tar">جَاءَ مُبْتَسِمًا</td>
+      <td class="ttr">jaa'a mubtasim<strong>an</strong></td>
+    </tr>
+    <tr>
+      <td><strong>Génitif<br>(annexant/prép.)</strong></td>
+      <td class="tar" style="font-size:1.1rem">الْمَجْرُورُ</td>
+      <td style="color:var(--blue);font-weight:700;font-size:1.1rem">Kasra ـِ</td>
+      <td class="tar">مَنْ / مَا ؟</td>
+      <td class="tar">كِتَابُ الطَّالِبِ</td>
+      <td class="ttr">kitaabi-t-taalib<strong>i</strong></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<div class="div"></div>
+
+<!-- ████████████████████████████████████████████████
+     MODULE 3 — CONJUGAISON
+████████████████████████████████████████████████ -->
+<div class="ch" id="m3">
+  <span class="ch-num">MODULE 03</span>
+  <h2>La Conjugaison</h2>
+  <span class="ar-title">الصَّرْف</span>
+</div>
+
+<!-- §11 INTRODUCTION ─────────────────────────────── -->
+<div class="sh" id="intro-conj">
+  <h3>§11 · Introduction — Le verbe vs le nom</h3>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <div class="card-label">Le Nom — الاِسْمُ</div>
+    <span class="card-ar">دِرَاسَةٌ</span>
+    <div class="card-tr">[diraasatoun]</div>
+    <div class="card-fr">= les études · <strong>UN SENS</strong> · aucun temps</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Le Verbe — الْفِعْلُ</div>
+    <span class="card-ar">دَرَسَ</span>
+    <div class="card-tr">[darasa]</div>
+    <div class="card-fr">= il a étudié · <strong>UN SENS + UN TEMPS</strong></div>
+  </div>
+</div>
+
+<div class="box tip">
+  <div class="box-label">💡 La conjugaison arabe est simple !</div>
+  <p>En français : des dizaines de formes. En arabe : <strong>3 temps principaux</strong> (passé, présent, impératif). Le futur s'obtient en ajoutant un seul mot devant le présent. La conjugaison <strong>ne change pas</strong> selon le nombre de lettres du verbe (3, 4, 5 ou 6 lettres).</p>
+</div>
+
+<div class="tw">
+<table>
+  <thead><tr><th>Temps</th><th>Arabe</th><th>Obtention</th><th>Exemple (étudier)</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Passé</strong></td><td class="tar" style="font-size:1.1rem">الْمَاضِي</td><td>Forme de base. Base = هُوَ</td><td class="tar">دَرَسَ</td></tr>
+    <tr><td><strong>Présent</strong></td><td class="tar" style="font-size:1.1rem">الْمُضَارِعُ</td><td>Lettre initiale + racine + terminaison</td><td class="tar">يَدْرُسُ</td></tr>
+    <tr><td><strong>Futur proche</strong></td><td class="tar" style="font-size:1.1rem">الْمُسْتَقْبَلُ الْقَرِيبُ</td><td>سَـ + présent</td><td class="tar">سَيَدْرُسُ</td></tr>
+    <tr><td><strong>Futur lointain</strong></td><td class="tar" style="font-size:1.1rem">الْمُسْتَقْبَلُ الْبَعِيدُ</td><td>سَوْفَ + présent</td><td class="tar">سَوْفَ يَدْرُسُ</td></tr>
+    <tr><td><strong>Impératif</strong></td><td class="tar" style="font-size:1.1rem">فِعْلُ الأَمْرِ</td><td>Présent de أَنْتَ → enlever تـ → ajouter hamza</td><td class="tar">اُدْرُسْ</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- §12 PRONOMS ──────────────────────────────────── -->
+<div class="sh" id="pronoms">
+  <h3>§12 · Les 12 pronoms personnels — الضَّمَائِرُ</h3>
+  <span class="sh-tag">3 catégories</span>
+</div>
+
+<div class="pgrid">
+  <div>
+    <div class="pcol-head">Cat. 1 — المُتَكَلِّمُ<span class="ar">le locuteur</span></div>
+    <div class="pcard"><span class="ar-p">أَنَا</span><span class="fr-p">moi, je (masc. ET fém.)</span></div>
+    <div class="pcard"><span class="ar-p">نَحْنُ</span><span class="fr-p">nous (duel & pluriel masc./fém.)</span></div>
+  </div>
+  <div>
+    <div class="pcol-head">Cat. 2 — الْمُخَاطَبُ<span class="ar">l'interlocuteur</span></div>
+    <div class="pcard"><span class="ar-p">أَنْتَ</span><span class="fr-p">toi (sing. masc.)</span></div>
+    <div class="pcard"><span class="ar-p">أَنْتِ</span><span class="fr-p">toi (sing. fém.)</span></div>
+    <div class="pcard"><span class="ar-p">أَنْتُمَا</span><span class="fr-p">vous deux (duel masc. & fém.)</span></div>
+    <div class="pcard"><span class="ar-p">أَنْتُمْ</span><span class="fr-p">vous (plur. masc.)</span></div>
+    <div class="pcard"><span class="ar-p">أَنْتُنَّ</span><span class="fr-p">vous (plur. fém.)</span></div>
+  </div>
+  <div>
+    <div class="pcol-head">Cat. 3 — الْغَائِبُ<span class="ar">l'absent</span></div>
+    <div class="pcard"><span class="ar-p">هُوَ</span><span class="fr-p">lui, il (sing. masc.)</span></div>
+    <div class="pcard"><span class="ar-p">هِيَ</span><span class="fr-p">elle (sing. fém.)</span></div>
+    <div class="pcard"><span class="ar-p">هُمَا</span><span class="fr-p">eux/elles deux (duel)</span></div>
+    <div class="pcard"><span class="ar-p">هُمْ</span><span class="fr-p">eux (plur. masc.)</span></div>
+    <div class="pcard"><span class="ar-p">هُنَّ</span><span class="fr-p">elles (plur. fém.)</span></div>
+  </div>
+</div>
+
+<div class="box note">
+  <div class="box-label">📌 Pluriel masculin = mixte</div>
+  <p>Pour هُمْ (ils) et أَنْتُمْ (vous), il suffit qu'il y ait <strong>au moins un masculin dans le groupe</strong> pour utiliser la forme masculine.</p>
+</div>
+
+<!-- §13 LE PASSÉ ──────────────────────────────────── -->
+<div class="sh" id="passe">
+  <h3>§13 · Le verbe au passé — الْفِعْلُ الْمَاضِي</h3>
+  <span class="sh-tag">1ʳᵉ forme · suffixes</span>
+</div>
+
+<p>La forme de base est celle de <span class="ar">هُوَ</span> (il). On ajoute des <strong>suffixes</strong> à la fin. Avant chaque suffixe : un <strong>soukoun</strong>.</p>
+
+<div class="box rule">
+  <div class="box-label">📐 Mémo du passé (verbe دَرَسَ = étudier)</div>
+  <p><span class="ar">أَنَا</span> → ajouter <span class="ar">ـْتُ</span> → <span class="ar">دَرَسْتُ</span> &nbsp;|&nbsp; <span class="ar">نَحْنُ</span> → ajouter <span class="ar">ـْنَا</span> → <span class="ar">دَرَسْنَا</span><br>
+  <span class="ar">أَنْتَ</span> → <span class="ar">ـْتَ</span> &nbsp;|&nbsp; <span class="ar">أَنْتِ</span> → <span class="ar">ـْتِ</span> &nbsp;|&nbsp; <span class="ar">أَنْتُمَا</span> → <span class="ar">ـْتُمَا</span> &nbsp;|&nbsp; <span class="ar">أَنْتُمْ</span> → <span class="ar">ـْتُمْ</span> &nbsp;|&nbsp; <span class="ar">أَنْتُنَّ</span> → <span class="ar">ـْتُنَّ</span><br>
+  <span class="ar">هُوَ</span> → rien (forme de base) &nbsp;|&nbsp; <span class="ar">هِيَ</span> → <span class="ar">ـَتْ</span> (tâ al-taânîth) &nbsp;|&nbsp; <span class="ar">هُمَا</span> → <span class="ar">ـَا</span> &nbsp;|&nbsp; <span class="ar">هُمْ</span> → <span class="ar">ـُوا</span> &nbsp;|&nbsp; <span class="ar">هُنَّ</span> → <span class="ar">ـْنَ</span></p>
+</div>
+
+<div class="tw">
+<table>
+  <thead>
+    <tr>
+      <th>Pronom</th><th>Catégorie</th><th>Suffixe</th><th>دَرَسَ (étudier)</th><th>فَهِمَ (comprendre)</th><th>Lecture</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="tar">أَنَا</td><td style="color:var(--accent2);font-size:0.78rem">Locuteur</td><td class="tsuf">ـْتُ</td><td class="tar-r">دَرَسْتُ</td><td class="tar-r">فَهِمْتُ</td><td class="ttr">darastu / fahimtu</td></tr>
+    <tr><td class="tar">نَحْنُ</td><td style="color:var(--accent2);font-size:0.78rem">Locuteur</td><td class="tsuf">ـْنَا</td><td class="tar-r">دَرَسْنَا</td><td class="tar-r">فَهِمْنَا</td><td class="ttr">darasnaa / fahimnaa</td></tr>
+    <tr><td class="tar">أَنْتَ</td><td style="color:var(--green);font-size:0.78rem">Interlocuteur</td><td class="tsuf">ـْتَ</td><td class="tar-r">دَرَسْتَ</td><td class="tar-r">فَهِمْتَ</td><td class="ttr">darasta / fahimta</td></tr>
+    <tr><td class="tar">أَنْتِ</td><td style="color:var(--green);font-size:0.78rem">Interlocuteur</td><td class="tsuf">ـْتِ</td><td class="tar-r">دَرَسْتِ</td><td class="tar-r">فَهِمْتِ</td><td class="ttr">darasti / fahimti</td></tr>
+    <tr><td class="tar">أَنْتُمَا</td><td style="color:var(--green);font-size:0.78rem">Interlocuteur</td><td class="tsuf">ـْتُمَا</td><td class="tar-r">دَرَسْتُمَا</td><td class="tar-r">فَهِمْتُمَا</td><td class="ttr">darastumaa</td></tr>
+    <tr><td class="tar">أَنْتُمْ</td><td style="color:var(--green);font-size:0.78rem">Interlocuteur</td><td class="tsuf">ـْتُمْ</td><td class="tar-r">دَرَسْتُمْ</td><td class="tar-r">فَهِمْتُمْ</td><td class="ttr">darastum</td></tr>
+    <tr><td class="tar">أَنْتُنَّ</td><td style="color:var(--green);font-size:0.78rem">Interlocuteur</td><td class="tsuf">ـْتُنَّ</td><td class="tar-r">دَرَسْتُنَّ</td><td class="tar-r">فَهِمْتُنَّ</td><td class="ttr">darastunna</td></tr>
+    <tr style="background:rgba(26,63,136,0.05)"><td class="tar">هُوَ</td><td style="color:var(--blue);font-size:0.78rem">Absent</td><td style="color:var(--ink-dim);font-size:0.78rem">— forme base</td><td class="tar">دَرَسَ</td><td class="tar">فَهِمَ</td><td class="ttr">darasa / fahima</td></tr>
+    <tr style="background:rgba(26,63,136,0.05)"><td class="tar">هِيَ</td><td style="color:var(--blue);font-size:0.78rem">Absent</td><td class="tsuf">ـَتْ</td><td class="tar">دَرَسَتْ</td><td class="tar">فَهِمَتْ</td><td class="ttr">darasat / fahimat</td></tr>
+    <tr style="background:rgba(26,63,136,0.05)"><td class="tar">هُمَا (m)</td><td style="color:var(--blue);font-size:0.78rem">Absent</td><td class="tsuf">ـَا</td><td class="tar">دَرَسَا</td><td class="tar">فَهِمَا</td><td class="ttr">darasaa / fahimaa</td></tr>
+    <tr style="background:rgba(26,63,136,0.05)"><td class="tar">هُمَا (f)</td><td style="color:var(--blue);font-size:0.78rem">Absent</td><td class="tsuf">ـَتَا</td><td class="tar">دَرَسَتَا</td><td class="tar">فَهِمَتَا</td><td class="ttr">darasataa</td></tr>
+    <tr style="background:rgba(26,63,136,0.05)"><td class="tar">هُمْ</td><td style="color:var(--blue);font-size:0.78rem">Absent</td><td class="tsuf">ـُوا</td><td class="tar">دَرَسُوا</td><td class="tar">فَهِمُوا</td><td class="ttr">darasuu / fahimuu</td></tr>
+    <tr style="background:rgba(26,63,136,0.05)"><td class="tar">هُنَّ</td><td style="color:var(--blue);font-size:0.78rem">Absent</td><td class="tsuf">ـْنَ</td><td class="tar">دَرَسْنَ</td><td class="tar">فَهِمْنَ</td><td class="ttr">darasna / fahimna</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box warn">
+  <div class="box-label">⚠ L'Alif muet de هُمْ</div>
+  <p>Avec هُمْ on écrit <span class="ar">دَرَسُوا</span> (avec Alif muet après و). Cet Alif ne se prononce pas mais permet de différencier les mots où و fait partie de la racine (<span class="ar">يَدْعُو</span>) des formes conjuguées (<span class="ar">دَعَوْا</span>).</p>
+</div>
+
+<div class="box note">
+  <div class="box-label">📌 تاءُ التَّأْنِيثِ السَّاكِنَةُ</div>
+  <p>La terminaison <span class="ar">ـَتْ</span> de هِيَ s'appelle "tâ du féminin avec soukoun". Elle ne se trouve jamais à la fin d'un nom — c'est une spécificité du verbe au passé conjugué au singulier féminin.</p>
+</div>
+
+<!-- §14 LE PRÉSENT ───────────────────────────────── -->
+<div class="sh" id="present">
+  <h3>§14 · Le verbe au présent — الْفِعْلُ الْمُضَارِعُ</h3>
+  <span class="sh-tag">2ᵉ forme · préfixes + terminaisons</span>
+</div>
+
+<p>Le présent (المضارع = "comparable") s'obtient à partir de هُوَ au passé. Il commence toujours par l'une des <strong>4 lettres initiales</strong> résumées dans le mémo <span class="ar" style="font-size:1.3em">أَنَيْتُ</span>.</p>
+
+<div class="tw">
+<table>
+  <thead>
+    <tr>
+      <th>Lettre ini.</th><th>Pour quel(s) pronom(s)</th><th>Voyelle initiale</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="tar" style="font-size:1.5rem;color:var(--accent2)">أَـ</td><td>أَنَا uniquement</td><td>Fatha si verbe 3 lettres · Damma si 4 lettres</td></tr>
+    <tr><td class="tar" style="font-size:1.5rem;color:var(--green)">نـَ</td><td>نَحْنُ uniquement</td><td>Fatha si verbe 3 lettres · Damma si 4 lettres</td></tr>
+    <tr><td class="tar" style="font-size:1.5rem;color:var(--blue)">يـَ</td><td>هُوَ · هُمَا (masc.) · هُمْ</td><td>Fatha si verbe 3 lettres · Damma si 4 lettres</td></tr>
+    <tr><td class="tar" style="font-size:1.5rem;color:var(--teal)">تـَ</td><td>أَنْتَ · أَنْتِ · أَنْتُمَا · أَنْتُمْ · أَنْتُنَّ · هِيَ · هُمَا (fém.)</td><td>Fatha si verbe 3 lettres · Damma si 4 lettres</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="tw">
+<table>
+  <thead>
+    <tr>
+      <th>Pronom</th><th>Lettre ini.</th><th>Terminaison</th><th>يَدْرُسُ (étudier)</th><th>يَفْهَمُ (comprendre)</th><th>Lecture</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="tar">أَنَا</td><td class="tar-p" style="font-size:1.3rem">أَـ</td><td style="color:var(--ink-dim);font-size:0.78rem">— (rien)</td><td class="tar-b">أَدْرُسُ</td><td class="tar-b">أَفْهَمُ</td><td class="ttr">adrusu</td></tr>
+    <tr><td class="tar">نَحْنُ</td><td class="tar-g" style="font-size:1.3rem">نـَ</td><td style="color:var(--ink-dim);font-size:0.78rem">— (rien)</td><td class="tar-b">نَدْرُسُ</td><td class="tar-b">نَفْهَمُ</td><td class="ttr">nadrusu</td></tr>
+    <tr><td class="tar">أَنْتَ</td><td style="font-family:var(--font-ar);font-size:1.3rem;color:var(--teal)">تـَ</td><td style="color:var(--ink-dim);font-size:0.78rem">— (rien)</td><td class="tar-b">تَدْرُسُ</td><td class="tar-b">تَفْهَمُ</td><td class="ttr">tadrusu</td></tr>
+    <tr><td class="tar">أَنْتِ</td><td style="font-family:var(--font-ar);font-size:1.3rem;color:var(--teal)">تـَ</td><td class="tsuf" style="font-size:1.1rem">ـِينَ</td><td class="tar-b">تَدْرُسِينَ</td><td class="tar-b">تَفْهَمِينَ</td><td class="ttr">tadrusii</td></tr>
+    <tr><td class="tar">أَنْتُمَا</td><td style="font-family:var(--font-ar);font-size:1.3rem;color:var(--teal)">تـَ</td><td class="tsuf" style="font-size:1.1rem">ـَانِ</td><td class="tar-b">تَدْرُسَانِ</td><td class="tar-b">تَفْهَمَانِ</td><td class="ttr">tadrusaani</td></tr>
+    <tr><td class="tar">أَنْتُمْ</td><td style="font-family:var(--font-ar);font-size:1.3rem;color:var(--teal)">تـَ</td><td class="tsuf" style="font-size:1.1rem">ـُونَ</td><td class="tar-b">تَدْرُسُونَ</td><td class="tar-b">تَفْهَمُونَ</td><td class="ttr">tadrusuun</td></tr>
+    <tr><td class="tar">أَنْتُنَّ</td><td style="font-family:var(--font-ar);font-size:1.3rem;color:var(--teal)">تـَ</td><td class="tsuf" style="font-size:1.1rem">ـْنَ</td><td class="tar-b">تَدْرُسْنَ</td><td class="tar-b">تَفْهَمْنَ</td><td class="ttr">tadrusna</td></tr>
+    <tr style="background:rgba(26,63,136,0.05)"><td class="tar">هُوَ</td><td class="tar-b" style="font-size:1.3rem">يـَ</td><td style="color:var(--ink-dim);font-size:0.78rem">— (rien)</td><td class="tar-b">يَدْرُسُ</td><td class="tar-b">يَفْهَمُ</td><td class="ttr">yadrusu</td></tr>
+    <tr style="background:rgba(26,63,136,0.05)"><td class="tar">هِيَ</td><td style="font-family:var(--font-ar);font-size:1.3rem;color:var(--teal)">تـَ</td><td style="color:var(--ink-dim);font-size:0.78rem">— (rien)</td><td class="tar-b">تَدْرُسُ</td><td class="tar-b">تَفْهَمُ</td><td class="ttr">tadrusu</td></tr>
+    <tr style="background:rgba(26,63,136,0.05)"><td class="tar">هُمَا (m)</td><td class="tar-b" style="font-size:1.3rem">يـَ</td><td class="tsuf" style="font-size:1.1rem">ـَانِ</td><td class="tar-b">يَدْرُسَانِ</td><td class="tar-b">يَفْهَمَانِ</td><td class="ttr">yadrusaani</td></tr>
+    <tr style="background:rgba(26,63,136,0.05)"><td class="tar">هُمَا (f)</td><td style="font-family:var(--font-ar);font-size:1.3rem;color:var(--teal)">تـَ</td><td class="tsuf" style="font-size:1.1rem">ـَانِ</td><td class="tar-b">تَدْرُسَانِ</td><td class="tar-b">تَفْهَمَانِ</td><td class="ttr">tadrusaani</td></tr>
+    <tr style="background:rgba(26,63,136,0.05)"><td class="tar">هُمْ</td><td class="tar-b" style="font-size:1.3rem">يـَ</td><td class="tsuf" style="font-size:1.1rem">ـُونَ</td><td class="tar-b">يَدْرُسُونَ</td><td class="tar-b">يَفْهَمُونَ</td><td class="ttr">yadrusuun</td></tr>
+    <tr style="background:rgba(26,63,136,0.05)"><td class="tar">هُنَّ</td><td class="tar-b" style="font-size:1.3rem">يـَ</td><td class="tsuf" style="font-size:1.1rem">ـْنَ</td><td class="tar-b">يَدْرُسْنَ</td><td class="tar-b">يَفْهَمْنَ</td><td class="ttr">yadrusna</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box warn">
+  <div class="box-label">⚠ Voyelle du milieu — à apprendre par cœur !</div>
+  <p>La voyelle de la lettre du milieu du présent (fatha, damma, ou kasra) dépend du "goût des Arabes" et s'apprend avec chaque verbe. Ex : <span class="ar">دَرَسَ</span> → <span class="ar">يَدْرُسُ</span> (damma) · <span class="ar">جَلَسَ</span> → <span class="ar">يَجْلِسُ</span> (kasra) · <span class="ar">فَتَحَ</span> → <span class="ar">يَفْتَحُ</span> (fatha).</p>
+</div>
+
+<!-- §15 LE FUTUR ──────────────────────────────────── -->
+<div class="sh" id="futur">
+  <h3>§15 · Le futur — الْمُسْتَقْبَلُ</h3>
+  <span class="sh-tag">Présent + particule</span>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <div class="card-label">سَـ — Futur proche (demain, bientôt)</div>
+    <span class="card-ar">أَنَا سَـأُسَافِرُ غَدًا</span>
+    <div class="card-tr">ana sa-usaafiru ghadan</div>
+    <div class="card-fr">Je voyagerai demain.</div>
+  </div>
+  <div class="card">
+    <div class="card-label">سَوْفَ — Futur lointain (dans un mois, un an…)</div>
+    <span class="card-ar">أَنَا سَوْفَ أُسَافِرُ بَعْدَ شَهْرٍ</span>
+    <div class="card-tr">ana sawfa usaafiru ba'da shahr</div>
+    <div class="card-fr">Je voyagerai dans un mois.</div>
+  </div>
+</div>
+
+<div class="tw">
+<table>
+  <thead><tr><th>Pronom</th><th>Futur proche (سَـ)</th><th>Futur lointain (سَوْفَ)</th></tr></thead>
+  <tbody>
+    <tr><td class="tar">أَنَا</td><td class="tar-b">سَأَدْرُسُ</td><td class="tar-b">سَوْفَ أَدْرُسُ</td></tr>
+    <tr><td class="tar">أَنْتَ</td><td class="tar-b">سَتَدْرُسُ</td><td class="tar-b">سَوْفَ تَدْرُسُ</td></tr>
+    <tr><td class="tar">هُوَ</td><td class="tar-b">سَيَدْرُسُ</td><td class="tar-b">سَوْفَ يَدْرُسُ</td></tr>
+    <tr><td class="tar">هِيَ</td><td class="tar-b">سَتَدْرُسُ</td><td class="tar-b">سَوْفَ تَدْرُسُ</td></tr>
+    <tr><td class="tar">هُمْ</td><td class="tar-b">سَيَدْرُسُونَ</td><td class="tar-b">سَوْفَ يَدْرُسُونَ</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- §16 L'IMPÉRATIF ──────────────────────────────── -->
+<div class="sh" id="imperatif">
+  <h3>§16 · L'impératif — فِعْلُ الأَمْرِ</h3>
+  <span class="sh-tag">3ᵉ forme · interlocuteur uniquement</span>
+</div>
+
+<p>L'impératif s'utilise uniquement avec les pronoms de la catégorie <strong>المُخَاطَبُ</strong> (أَنْتَ, أَنْتِ, أَنْتُمَا, أَنْتُمْ, أَنْتُنَّ). Il est <strong>tiré du présent</strong> de أَنْتَ.</p>
+
+<div class="box rule">
+  <div class="box-label">📐 Méthode — 3 étapes (exemple : درس → étudier)</div>
+  <p>
+    <strong>Étape 1</strong> — Prendre le présent de أَنْتَ : <span class="ar">تَدْرُسُ</span><br>
+    <strong>Étape 2</strong> — Enlever la lettre initiale تـ et mettre soukoun à la fin : <span class="ar">دْرُسْ</span> → commence par soukoun = <em>interdit en arabe !</em><br>
+    <strong>Étape 3</strong> — Ajouter une <strong>Hamza de liaison</strong> devant pour résoudre le problème :<br>
+    &nbsp;&nbsp;&nbsp;• Lettre du milieu avec <strong>Damma</strong> → Hamza avec Damma : <span class="ar">اُدْرُسْ</span><br>
+    &nbsp;&nbsp;&nbsp;• Lettre du milieu avec <strong>Fatha ou Kasra</strong> → Hamza avec Kasra : <span class="ar">اِفْتَحْ</span><br>
+    &nbsp;&nbsp;&nbsp;• Verbe qui ne commence pas par soukoun → <em>pas de Hamza</em> : <span class="ar">سَافِرْ</span>
+  </p>
+</div>
+
+<div class="tw">
+<table>
+  <thead>
+    <tr><th>Pronom</th><th>Présent (base)</th><th>Étape 2 (sans تـ)</th><th>Impératif final</th><th>Règle de terminaison</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="tar">أَنْتَ</td><td class="tar-b">تَدْرُسُ</td><td class="tar" style="color:var(--ink-dim)">دْرُسْ</td>
+      <td class="tar-r">اُدْرُسْ</td><td>Soukoun sur la finale</td>
+    </tr>
+    <tr>
+      <td class="tar">أَنْتِ</td><td class="tar-b">تَدْرُسِينَ</td><td class="tar" style="color:var(--ink-dim)">دْرُسِي</td>
+      <td class="tar-r">اُدْرُسِي</td><td>Enlever ن, garder ي</td>
+    </tr>
+    <tr>
+      <td class="tar">أَنْتُمَا</td><td class="tar-b">تَدْرُسَانِ</td><td class="tar" style="color:var(--ink-dim)">دْرُسَا</td>
+      <td class="tar-r">اُدْرُسَا</td><td>Enlever ن, garder ا</td>
+    </tr>
+    <tr>
+      <td class="tar">أَنْتُمْ</td><td class="tar-b">تَدْرُسُونَ</td><td class="tar" style="color:var(--ink-dim)">دْرُسُوا</td>
+      <td class="tar-r">اُدْرُسُوا</td><td>Enlever ن, garder وا</td>
+    </tr>
+    <tr>
+      <td class="tar">أَنْتُنَّ</td><td class="tar-b">تَدْرُسْنَ</td><td class="tar" style="color:var(--ink-dim)">دْرُسْنَ</td>
+      <td class="tar-r">اُدْرُسْنَ</td><td>Rien à enlever</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p><strong>Exemples variés — avec et sans Hamza :</strong></p>
+<div class="tw">
+<table>
+  <thead><tr><th>Infinitif (passé هُوَ)</th><th>Présent أَنْتَ</th><th>Impératif أَنْتَ</th><th>Traduction</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr><td class="tar">دَرَسَ</td><td class="tar-b">تَدْرُسُ</td><td class="tar-r">اُدْرُسْ</td><td>Étudie !</td><td>Damma au milieu → hamza + damma</td></tr>
+    <tr><td class="tar">فَتَحَ</td><td class="tar-b">تَفْتَحُ</td><td class="tar-r">اِفْتَحْ</td><td>Ouvre !</td><td>Fatha au milieu → hamza + kasra</td></tr>
+    <tr><td class="tar">جَلَسَ</td><td class="tar-b">تَجْلِسُ</td><td class="tar-r">اِجْلِسْ</td><td>Assieds-toi !</td><td>Kasra au milieu → hamza + kasra</td></tr>
+    <tr><td class="tar">سَافَرَ</td><td class="tar-b">تُسَافِرُ</td><td class="tar-r">سَافِرْ</td><td>Voyage !</td><td>Pas de soukoun initial → pas de hamza</td></tr>
+    <tr><td class="tar">تَعَلَّمَ</td><td class="tar-b">تَتَعَلَّمُ</td><td class="tar-r">تَعَلَّمْ</td><td>Apprends !</td><td>Pas de soukoun initial → pas de hamza</td></tr>
+    <tr><td class="tar">أَسْلَمَ</td><td class="tar-b">تُسْلِمُ</td><td class="tar-r">أَسْلِمْ</td><td>Soumets-toi !</td><td>Damma (4 lettres) → hamza + damma</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box tip">
+  <div class="box-label">💡 Exemples coraniques</div>
+  <p><span class="ar">قُلْ هُوَ اللهُ أَحَدٌ</span> — "Dis : Il est Allah, l'Unique." (Sourate 112) · <span class="ar">قُلْ</span> est l'impératif de أَنْتَ يَقُولُ.<br>
+  <span class="ar">اِقْرَأْ بِاسْمِ رَبِّكَ</span> — "Lis au nom de ton Seigneur." (Sourate 96) · <span class="ar">اِقْرَأْ</span> est l'impératif de أَنْتَ يَقْرَأُ.</p>
+</div>
+
+<!-- ══ RÉSUMÉ CONJUGAISON ════════════════════════════ -->
+<div class="div"></div>
+<div style="background:var(--bg-section);border:1px solid var(--border-strong);border-radius:var(--r);padding:16px 20px;margin:20px 0;">
+  <div style="font-family:var(--font-mono);font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px;">Tableau récapitulatif — Les 3 temps avec دَرَسَ / يَدْرُسُ (étudier)</div>
+  <div class="tw">
+  <table>
+    <thead>
+      <tr>
+        <th>Pronom</th>
+        <th style="color:#ffddaa">الْمَاضِي · Passé</th>
+        <th style="color:#aaddff">الْمُضَارِعُ · Présent</th>
+        <th style="color:#aaffaa">فِعْلُ الأَمْرِ · Impératif</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="tar">أَنَا</td><td class="tar-r">دَرَسْتُ</td><td class="tar-b">أَدْرُسُ</td><td style="color:var(--ink-dim);font-size:0.8rem;font-style:italic">—</td></tr>
+      <tr><td class="tar">نَحْنُ</td><td class="tar-r">دَرَسْنَا</td><td class="tar-b">نَدْرُسُ</td><td style="color:var(--ink-dim);font-size:0.8rem;font-style:italic">—</td></tr>
+      <tr><td class="tar">أَنْتَ</td><td class="tar-r">دَرَسْتَ</td><td class="tar-b">تَدْرُسُ</td><td class="tar-g">اُدْرُسْ</td></tr>
+      <tr><td class="tar">أَنْتِ</td><td class="tar-r">دَرَسْتِ</td><td class="tar-b">تَدْرُسِينَ</td><td class="tar-g">اُدْرُسِي</td></tr>
+      <tr><td class="tar">أَنْتُمَا</td><td class="tar-r">دَرَسْتُمَا</td><td class="tar-b">تَدْرُسَانِ</td><td class="tar-g">اُدْرُسَا</td></tr>
+      <tr><td class="tar">أَنْتُمْ</td><td class="tar-r">دَرَسْتُمْ</td><td class="tar-b">تَدْرُسُونَ</td><td class="tar-g">اُدْرُسُوا</td></tr>
+      <tr><td class="tar">أَنْتُنَّ</td><td class="tar-r">دَرَسْتُنَّ</td><td class="tar-b">تَدْرُسْنَ</td><td class="tar-g">اُدْرُسْنَ</td></tr>
+      <tr><td class="tar">هُوَ</td><td class="tar-r">دَرَسَ</td><td class="tar-b">يَدْرُسُ</td><td style="color:var(--ink-dim);font-size:0.8rem;font-style:italic">—</td></tr>
+      <tr><td class="tar">هِيَ</td><td class="tar-r">دَرَسَتْ</td><td class="tar-b">تَدْرُسُ</td><td style="color:var(--ink-dim);font-size:0.8rem;font-style:italic">—</td></tr>
+      <tr><td class="tar">هُمَا (m)</td><td class="tar-r">دَرَسَا</td><td class="tar-b">يَدْرُسَانِ</td><td style="color:var(--ink-dim);font-size:0.8rem;font-style:italic">—</td></tr>
+      <tr><td class="tar">هُمَا (f)</td><td class="tar-r">دَرَسَتَا</td><td class="tar-b">تَدْرُسَانِ</td><td style="color:var(--ink-dim);font-size:0.8rem;font-style:italic">—</td></tr>
+      <tr><td class="tar">هُمْ</td><td class="tar-r">دَرَسُوا</td><td class="tar-b">يَدْرُسُونَ</td><td style="color:var(--ink-dim);font-size:0.8rem;font-style:italic">—</td></tr>
+      <tr><td class="tar">هُنَّ</td><td class="tar-r">دَرَسْنَ</td><td class="tar-b">يَدْرُسْنَ</td><td style="color:var(--ink-dim);font-size:0.8rem;font-style:italic">—</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<!-- ══ VERBES DE RÉFÉRENCE ═══════════════════════════ -->
+<div class="sh">
+  <h3>Verbes de référence</h3>
+  <span class="sh-tag">Passé هُوَ / Présent هُوَ</span>
+</div>
+
+<div class="tw">
+<table>
+  <thead><tr><th>Traduction</th><th>Passé (هُوَ)</th><th>Présent (هُوَ)</th><th>Voyelle milieu</th><th>Lettres</th></tr></thead>
+  <tbody>
+    <tr><td>étudier</td><td class="tar">دَرَسَ</td><td class="tar-b">يَدْرُسُ</td><td>Damma</td><td>3</td></tr>
+    <tr><td>comprendre</td><td class="tar">فَهِمَ</td><td class="tar-b">يَفْهَمُ</td><td>Fatha</td><td>3</td></tr>
+    <tr><td>s'accroître / grandir</td><td class="tar">كَبُرَ</td><td class="tar-b">يَكْبُرُ</td><td>Damma</td><td>3</td></tr>
+    <tr><td>s'asseoir</td><td class="tar">جَلَسَ</td><td class="tar-b">يَجْلِسُ</td><td>Kasra</td><td>3</td></tr>
+    <tr><td>jouer</td><td class="tar">لَعِبَ</td><td class="tar-b">يَلْعَبُ</td><td>Fatha</td><td>3</td></tr>
+    <tr><td>s'éloigner</td><td class="tar">بَعُدَ</td><td class="tar-b">يَبْعُدُ</td><td>Damma</td><td>3</td></tr>
+    <tr><td>aller</td><td class="tar">ذَهَبَ</td><td class="tar-b">يَذْهَبُ</td><td>Fatha</td><td>3</td></tr>
+    <tr><td>écrire</td><td class="tar">كَتَبَ</td><td class="tar-b">يَكْتُبُ</td><td>Damma</td><td>3</td></tr>
+    <tr><td>ouvrir</td><td class="tar">فَتَحَ</td><td class="tar-b">يَفْتَحُ</td><td>Fatha</td><td>3</td></tr>
+    <tr><td>manger</td><td class="tar">أَكَلَ</td><td class="tar-b">يَأْكُلُ</td><td>Damma</td><td>3</td></tr>
+    <tr><td>regarder</td><td class="tar">نَظَرَ</td><td class="tar-b">يَنْظُرُ</td><td>Damma</td><td>3</td></tr>
+    <tr><td>être malade</td><td class="tar">مَرِضَ</td><td class="tar-b">يَمْرَضُ</td><td>Fatha</td><td>3</td></tr>
+    <tr><td>patienter</td><td class="tar">صَبَرَ</td><td class="tar-b">يَصْبِرُ</td><td>Kasra</td><td>3</td></tr>
+    <tr><td>frapper / battre</td><td class="tar">ضَرَبَ</td><td class="tar-b">يَضْرِبُ</td><td>Kasra</td><td>3</td></tr>
+    <tr><td>voyager</td><td class="tar">سَافَرَ</td><td class="tar-b">يُسَافِرُ</td><td>Kasra</td><td>4</td></tr>
+    <tr><td>enseigner</td><td class="tar">دَرَّسَ</td><td class="tar-b">يُدَرِّسُ</td><td>Kasra</td><td>4</td></tr>
+    <tr><td>apprendre</td><td class="tar">تَعَلَّمَ</td><td class="tar-b">يَتَعَلَّمُ</td><td>Fatha</td><td>4</td></tr>
+    <tr><td>parler</td><td class="tar">تَكَلَّمَ</td><td class="tar-b">يَتَكَلَّمُ</td><td>Fatha</td><td>4</td></tr>
+    <tr><td>rentrer / entrer</td><td class="tar">دَخَلَ</td><td class="tar-b">يَدْخُلُ</td><td>Damma</td><td>3</td></tr>
+    <tr><td>dépenser</td><td class="tar">أَنْفَقَ</td><td class="tar-b">يُنْفِقُ</td><td>Kasra</td><td>4</td></tr>
+    <tr><td>interdire</td><td class="tar">مَنَعَ</td><td class="tar-b">يَمْنَعُ</td><td>Fatha</td><td>3</td></tr>
+    <tr><td>ranger</td><td class="tar">رَتَّبَ</td><td class="tar-b">يُرَتِّبُ</td><td>Kasra</td><td>4</td></tr>
+    <tr><td>réfléchir</td><td class="tar">فَكَّرَ</td><td class="tar-b">يُفَكِّرُ</td><td>Kasra</td><td>4</td></tr>
+    <tr><td>demander permission</td><td class="tar">اسْتَأْذَنَ</td><td class="tar-b">يَسْتَأْذِنُ</td><td>Kasra</td><td>6</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ══ FOOTER ══════════════════════════════════════ -->
+<div class="div"></div>
+<div style="text-align:center;padding:16px;color:var(--ink-dim);font-size:0.8rem;font-family:var(--font-mono);border-top:1px solid var(--border);">
+  Fiche réalisée d'après <strong>L'arabe facile — larabefacile.fr</strong> · 1ʳᵉ édition (2017) · Méthode spéciale francophone<br>
+  Corrections des exercices disponibles sur l'espace élève — Tous droits réservés à www.larabefacile.fr
+</div>
+
+</body>
+</html>

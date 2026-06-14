@@ -1,0 +1,46 @@
+---
+import PageLayout from '../../../../layouts/PageLayout.astro';
+---
+<PageLayout title="DORA" section="cyber" icon="🇪🇺"
+  description="Digital Operational Resilience Act — Règlement UE 2022/2554 applicable depuis janvier 2025." showToolkit={false}>
+
+  <div class="wip-banner">⚙️ Page en cours de rédaction</div>
+
+  <p>Le <strong>DORA</strong> (Digital Operational Resilience Act — Règlement UE 2022/2554)
+  est entré en application le <strong>17 janvier 2025</strong>. Il impose aux entités financières
+  de l'UE un cadre unifié de résilience opérationnelle numérique.</p>
+
+  <div class="sector-box sector-banking">
+    <div class="sector-box-label">🏦 Entités concernées</div>
+    <p>Banques, assurances, entreprises d'investissement, établissements de paiement,
+    fournisseurs de services cloud (prestataires ICT tiers critiques), bourses, dépositaires centraux...</p>
+  </div>
+
+  <h2>// Les 5 piliers de DORA</h2>
+  <div class="card-grid">
+    {[
+      { n: 'Art. 5-16',  icon: '🏗️', titre: 'Gestion des risques ICT',           desc: 'Cadre de gestion des risques TIC, politique de sécurité, BIA' },
+      { n: 'Art. 17-23', icon: '📋', titre: 'Gestion des incidents',             desc: 'Classification, notification aux régulateurs (72h), reporting' },
+      { n: 'Art. 24-27', icon: '🔬', titre: 'Tests de résilience (TLPT)',        desc: 'TIBER-EU, tests de pénétration basés sur la menace' },
+      { n: 'Art. 28-44', icon: '🔗', titre: 'Risque tiers (ICT third-party)',   desc: 'Registre des fournisseurs, contrats, supervision fournisseurs critiques' },
+      { n: 'Art. 45-49', icon: '🌐', titre: 'Partage d\'information',            desc: 'Échange de renseignements sur les cybermenaces entre entités' },
+    ].map(p => (
+      <div class="card-item">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-2);">
+          <span style="font-size:1.5rem;">{p.icon}</span>
+          <span style="font-family:var(--font-code); font-size:0.65rem; color:var(--accent-cyber); background:var(--accent-cyber-glow); padding:2px 6px; border-radius:4px;">{p.n}</span>
+        </div>
+        <div class="card-item-title">{p.titre}</div>
+        <p class="card-item-desc">{p.desc}</p>
+      </div>
+    ))}
+  </div>
+
+  <h2>// Notes personnelles</h2>
+  <details class="kb-accordion"><summary>DORA vs ISO 27001 — Complémentarité</summary>
+    <div class="kb-accordion-content"><p class="text-muted">→ À compléter...</p></div>
+  </details>
+  <details class="kb-accordion"><summary>Checklist des obligations pour les entités financières</summary>
+    <div class="kb-accordion-content"><p class="text-muted">→ À compléter...</p></div>
+  </details>
+</PageLayout>

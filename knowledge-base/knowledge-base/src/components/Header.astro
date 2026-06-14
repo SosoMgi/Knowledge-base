@@ -1,0 +1,508 @@
+---
+/**
+ * Header.astro — En-tête du site avec navigation principale
+ * ──────────────────────────────────────────────────────────
+ * Contient :
+ *   - Logo + nom du site
+ *   - Navigation principale avec menus déroulants
+ *   - Menu hamburger (mobile)
+ *
+ * La navigation est auto-fermante (CSS :focus-within) → pas de JS requis
+ * pour les dropdowns desktop.
+ */
+
+// Définition des entrées du menu — modifier ici pour ajouter/supprimer des pages
+const navItems = [
+  {
+    label: 'Accueil',
+    href: '/',
+    icon: '⌂',
+    dropdown: null,
+  },
+  {
+    label: 'Cybersécurité',
+    href: '/Digital_Operational_Resilience/',
+    icon: '🛡️',
+    accent: 'cyber',
+    dropdown: [
+      { label: 'Vue d\'ensemble',      href: '/Digital_Operational_Resilience/',                icon: '📊', desc: 'Tableau de bord général' },
+      { label: 'Vulnérabilités',       href: '/Digital_Operational_Resilience/vulnerabilites/', icon: '🔍', desc: 'CVE, CVSS, gestion des failles' },
+      { label: 'Réseaux',              href: '/Digital_Operational_Resilience/reseaux/',        icon: '🌐', desc: 'Architecture, protocoles, segmentation' },
+      { label: 'Incidents',            href: '/Digital_Operational_Resilience/incidents/',      icon: '🚨', desc: 'Réponse à incident, forensics' },
+      { label: 'Gouvernance',          href: '/Digital_Operational_Resilience/gouvernance/',    icon: '⚖️', desc: 'ISO 27001, NIST, politiques' },
+      { label: 'Tests & Audits',       href: '/Digital_Operational_Resilience/tests/',          icon: '🔬', desc: 'Pentest, audit, Red Team' },
+      { label: 'Continuité',           href: '/Digital_Operational_Resilience/continuite/',     icon: '♻️', desc: 'PCA, PRA, DORA' },
+      { label: 'Gestion des Risques',  href: '/Digital_Operational_Resilience/gestion-risques/', icon: '⚠️', desc: 'EBIOS, ISO 31000, matrices' },
+    ],
+  },
+  {
+    label: 'Langues',
+    href: '/langues/',
+    icon: '🌏',
+    accent: 'lang',
+    dropdown: [
+      { label: 'Vue d\'ensemble', href: '/langues/',          icon: '🗺️', desc: 'Progression globale' },
+      { label: 'Français',        href: '/langues/francais/', icon: '🇫🇷', desc: 'Langue maternelle' },
+      { label: 'Anglais',         href: '/langues/anglais/',  icon: '🇬🇧', desc: 'Courant / Professionnel' },
+      { label: 'Chinois',         href: '/langues/chinois/',  icon: '🇨🇳', desc: 'Mandarin — HSK' },
+      { label: 'Japonais',        href: '/langues/japonais/', icon: '🇯🇵', desc: 'JLPT — en cours' },
+      { label: 'Allemand',        href: '/langues/allemand/', icon: '🇩🇪', desc: 'Goethe-Institut' },
+      { label: 'Espagnol',        href: '/langues/espagnol/', icon: '🇪🇸', desc: 'DELE — en cours' },
+      { label: 'Arabe',           href: '/langues/arabe/',    icon: '🇸🇦', desc: 'Arabe standard moderne' },
+    ],
+  },
+];
+---
+
+<!-- ─────────────────────────────────────────
+     HEADER PRINCIPAL
+     Position: fixed en haut, z-index élevé
+     ───────────────────────────────────────── -->
+<header class="site-header" role="banner">
+  <div class="header-inner">
+
+    <!-- ── Logo / Nom du site ── -->
+    <a href="/" class="site-logo" aria-label="Retour à l'accueil">
+      <span class="logo-icon" aria-hidden="true">🛡️</span>
+      <span class="logo-text">
+        <span class="logo-main">Cyber</span><span class="logo-accent">Knowledge</span>
+      </span>
+    </a>
+
+    <!-- ── Navigation principale (desktop) ── -->
+    <nav class="main-nav" aria-label="Navigation principale">
+      <ul class="nav-list" role="list">
+        {navItems.map((item) => (
+          <li class={`nav-item ${item.dropdown ? 'nav-dropdown-wrapper' : ''}`}>
+            {item.dropdown ? (
+              /* ─── Élément avec sous-menu déroulant ─── */
+              <>
+                {/* Bouton d'ouverture du dropdown */}
+                <button
+                  class={`nav-link nav-link-dropdown ${item.accent === 'lang' ? 'nav-link-lang' : ''}`}
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  tabindex="0"
+                >
+                  <span class="nav-link-icon" aria-hidden="true">{item.icon}</span>
+                  {item.label}
+                  <span class="nav-chevron" aria-hidden="true">▾</span>
+                </button>
+
+                {/* Menu déroulant */}
+                <div class={`nav-dropdown ${item.accent === 'lang' ? 'nav-dropdown-lang' : ''}`} role="menu">
+                  <a href={item.href} class="dropdown-overview" role="menuitem">
+                    <span>⊞ Tous les {item.label.toLowerCase()}</span>
+                    <span class="dropdown-overview-arrow">→</span>
+                  </a>
+                  <div class="dropdown-grid">
+                    {item.dropdown.slice(1).map((sub) => (
+                      <a href={sub.href} class="dropdown-item" role="menuitem">
+                        <span class="dropdown-item-icon" aria-hidden="true">{sub.icon}</span>
+                        <span class="dropdown-item-text">
+                          <span class="dropdown-item-label">{sub.label}</span>
+                          <span class="dropdown-item-desc">{sub.desc}</span>
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </>
+            ) : (
+              /* ─── Lien simple sans sous-menu ─── */
+              <a href={item.href} class="nav-link">
+                <span class="nav-link-icon" aria-hidden="true">{item.icon}</span>
+                {item.label}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- ── Actions header droite ── -->
+    <div class="header-actions">
+      {/* Indicateur de statut / version */}
+      <span class="header-version" title="Version du site">v1.0</span>
+
+      {/* Bouton hamburger (mobile uniquement) */}
+      <button
+        id="hamburger"
+        class="hamburger-btn"
+        aria-label="Ouvrir le menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Menu mobile (affiché en dessous du header) ── -->
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Menu mobile" hidden>
+    <ul class="mobile-nav-list" role="list">
+      {navItems.map((item) => (
+        <li class="mobile-nav-item">
+          <a href={item.href} class="mobile-nav-link">
+            <span aria-hidden="true">{item.icon}</span>
+            {item.label}
+          </a>
+          {item.dropdown && (
+            <ul class="mobile-sub-list" role="list">
+              {item.dropdown.slice(1).map((sub) => (
+                <li>
+                  <a href={sub.href} class="mobile-sub-link">
+                    <span aria-hidden="true">{sub.icon}</span>
+                    {sub.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<!-- ─── Script spécifique au Header ─── -->
+<script>
+  // Gestion des dropdowns au clic (en plus du CSS :focus-within)
+  document.querySelectorAll('.nav-link-dropdown').forEach(btn => {
+    btn.addEventListener('click', function(this: HTMLElement) {
+      const wrapper = this.closest('.nav-dropdown-wrapper');
+      const dropdown = wrapper?.querySelector('.nav-dropdown');
+      const isOpen = wrapper?.classList.contains('is-open');
+
+      // Fermer tous les autres dropdowns
+      document.querySelectorAll('.nav-dropdown-wrapper.is-open').forEach(w => {
+        w.classList.remove('is-open');
+        w.querySelector('.nav-link-dropdown')?.setAttribute('aria-expanded', 'false');
+      });
+
+      // Ouvrir/fermer celui-ci
+      if (!isOpen) {
+        wrapper?.classList.add('is-open');
+        this.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // Menu mobile — toggle visibility
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (hamburger && mobileMenu) {
+    hamburger.addEventListener('click', () => {
+      const isHidden = mobileMenu.hasAttribute('hidden');
+      if (isHidden) {
+        mobileMenu.removeAttribute('hidden');
+        hamburger.setAttribute('aria-expanded', 'true');
+        hamburger.classList.add('is-active');
+      } else {
+        mobileMenu.setAttribute('hidden', '');
+        hamburger.setAttribute('aria-expanded', 'false');
+        hamburger.classList.remove('is-active');
+      }
+    });
+  }
+</script>
+
+<style>
+/* ══════════════════════════════════════════
+   Styles du Header — tous scoped à ce composant
+   ══════════════════════════════════════════ */
+
+/* ── Conteneur header ── */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: var(--header-height);
+  background: rgba(7, 13, 26, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+  /* Lueur subtile en bas */
+  box-shadow: 0 1px 0 rgba(0, 229, 255, 0.08), 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.header-inner {
+  max-width: var(--max-width-wide);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+/* ── Logo ── */
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo-icon {
+  font-size: 1.5rem;
+  filter: drop-shadow(0 0 6px rgba(0, 229, 255, 0.5));
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.logo-main   { color: var(--text-primary); }
+.logo-accent { color: var(--accent-cyber); }
+
+/* ── Navigation liste ── */
+.main-nav { flex: 1; }
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  list-style: none;
+}
+
+/* ── Liens de navigation ── */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.nav-link:hover, .nav-link.nav-link-active {
+  color: var(--text-primary);
+  background: var(--bg-surface);
+}
+
+.nav-link.nav-link-active {
+  color: var(--accent-cyber);
+}
+
+.nav-link-lang:hover, .nav-link-lang.nav-link-active {
+  color: var(--accent-lang);
+}
+
+.nav-link-icon { font-size: 0.9rem; }
+.nav-chevron   { font-size: 0.7rem; color: var(--text-muted); transition: transform var(--transition-fast); }
+
+/* ── Dropdown wrapper ── */
+.nav-dropdown-wrapper {
+  position: relative;
+}
+
+.nav-dropdown-wrapper:focus-within .nav-dropdown,
+.nav-dropdown-wrapper.is-open .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-dropdown-wrapper:focus-within .nav-chevron,
+.nav-dropdown-wrapper.is-open .nav-chevron {
+  transform: rotate(180deg);
+}
+
+/* ── Dropdown panel ── */
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  min-width: 500px;
+  background: rgba(13, 27, 46, 0.97);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,229,255,0.05);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-base), visibility var(--transition-base), transform var(--transition-base);
+  overflow: hidden;
+  z-index: 100;
+}
+
+/* Variante langue : accent or */
+.nav-dropdown-lang {
+  border-color: rgba(255, 193, 7, 0.2);
+}
+
+/* Lien "Tous les…" en haut du dropdown */
+.dropdown-overview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-5);
+  background: var(--bg-raised);
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--accent-cyber);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background var(--transition-fast);
+}
+.dropdown-overview:hover { background: var(--bg-hover); color: var(--accent-cyber); opacity: 1; }
+.dropdown-overview-arrow { font-size: 1rem; }
+
+.nav-dropdown-lang .dropdown-overview { color: var(--accent-lang); }
+
+/* Grille d'items dans le dropdown */
+.dropdown-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: var(--space-2);
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: background var(--transition-fast);
+}
+
+.dropdown-item:hover {
+  background: var(--bg-hover);
+  opacity: 1;
+}
+
+.dropdown-item-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  width: 28px;
+  text-align: center;
+}
+
+.dropdown-item-text { display: flex; flex-direction: column; }
+.dropdown-item-label {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.dropdown-item-desc {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── Actions header droite ── */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+
+.header-version {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  padding: 0.2em 0.6em;
+  border-radius: 9999px;
+}
+
+/* ── Hamburger (mobile) ── */
+.hamburger-btn {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: var(--space-2);
+  background: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.hamburger-bar {
+  width: 22px;
+  height: 2px;
+  background: var(--text-secondary);
+  border-radius: 1px;
+  transition: all var(--transition-base);
+  display: block;
+}
+
+/* Animation hamburger → croix */
+.hamburger-btn.is-active .hamburger-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger-btn.is-active .hamburger-bar:nth-child(2) { opacity: 0; }
+.hamburger-btn.is-active .hamburger-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── Menu mobile ── */
+.mobile-menu {
+  background: var(--bg-abyss);
+  border-top: 1px solid var(--border-subtle);
+  padding: var(--space-4) var(--space-6);
+  max-height: calc(100vh - var(--header-height));
+  overflow-y: auto;
+}
+
+.mobile-menu[hidden] { display: none; }
+
+.mobile-nav-list { list-style: none; }
+.mobile-nav-item { border-bottom: 1px solid var(--border-subtle); }
+.mobile-nav-item:last-child { border-bottom: none; }
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.mobile-sub-list { list-style: none; padding: 0 0 var(--space-3) var(--space-6); }
+.mobile-sub-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+.mobile-sub-link:hover { color: var(--accent-cyber); }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .main-nav { display: none; }
+  .hamburger-btn { display: flex; }
+  .mobile-menu { display: block; position: fixed; top: var(--header-height); left: 0; right: 0; z-index: 999; }
+}
+
+@media (max-width: 480px) {
+  .header-inner { padding: 0 var(--space-4); }
+  .logo-text { display: none; }
+}
+</style>

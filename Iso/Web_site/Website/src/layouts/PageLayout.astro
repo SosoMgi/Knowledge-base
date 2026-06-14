@@ -1,0 +1,190 @@
+---
+/**
+ * PageLayout.astro — Layout pour les pages de contenu (cyber + langues)
+ * ───────────────────────────────────────────────────────────────────────
+ * Structure : Header + Sidebar gauche + Zone de contenu + Footer
+ *
+ * Props:
+ *   title       : string           — Titre de la page
+ *   description : string?          — Meta description
+ *   section     : 'cyber'|'langues'— Détermine la sidebar et l'accent de couleur
+ *   icon        : string?          — Emoji/icône affiché avant le titre
+ *   badge       : string?          — Badge affiché à côté du titre (ex: "ISO 27001")
+ *   showToolkit : boolean?         — Afficher la boîte à outils (défaut: true)
+ *
+ * Exemple d'utilisation dans une page :
+ *   ---
+ *   import PageLayout from '../../layouts/PageLayout.astro';
+ *   ---
+ *   <PageLayout title="Vulnérabilités" section="cyber" icon="🔍">
+ *     <p>Contenu de la page ici...</p>
+ *   </PageLayout>
+ */
+
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Sidebar from '../components/Sidebar.astro';
+import ComponentShowcase from '../components/ui/ComponentShowcase.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  section: 'cyber' | 'langues';
+  icon?: string;
+  badge?: string;
+  showToolkit?: boolean;
+}
+
+const {
+  title,
+  description,
+  section,
+  icon,
+  badge,
+  showToolkit = true,
+} = Astro.props;
+
+// URL de la page actuelle pour marquer le lien actif dans la sidebar
+const currentPath = Astro.url.pathname;
+
+// Classe de couleur selon la section
+const accentClass = section === 'cyber' ? 'accent-cyber' : 'accent-lang';
+const titleClass  = section === 'cyber' ? 'page-title' : 'page-title lang-title';
+---
+
+<BaseLayout title={title} description={description}>
+  <!-- ── En-tête du site (navigation principale) ── -->
+  <Header />
+
+  <!-- ── Zone principale ── -->
+  <main class="main-content" id="main-content">
+    <div class="with-sidebar">
+
+      <!-- ── Sidebar gauche (sous-navigation) ── -->
+      <Sidebar section={section} current={currentPath} />
+
+      <!-- ── Contenu principal ── -->
+      <article class={`content-area ${accentClass}`}>
+
+        <!-- ── En-tête de page ── -->
+        <header class="page-header">
+          {/* Fil d'Ariane (breadcrumb) */}
+          <nav class="breadcrumb" aria-label="Fil d'Ariane">
+            <a href="/">Accueil</a>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            {section === 'cyber' ? (
+              <a href="/cybersecurite/">Cybersécurité</a>
+            ) : (
+              <a href="/langues/">Langues</a>
+            )}
+            {currentPath !== '/cybersecurite/' && currentPath !== '/langues/' && (
+              <>
+                <span class="breadcrumb-sep" aria-hidden="true">/</span>
+                <span aria-current="page">{title}</span>
+              </>
+            )}
+          </nav>
+
+          {/* Titre principal */}
+          <div class="page-title-wrapper">
+            {icon && <span class="page-title-icon" aria-hidden="true">{icon}</span>}
+            <h1 class={titleClass}>{title}</h1>
+            {badge && <span class="badge badge-cyber">{badge}</span>}
+          </div>
+
+          {/* Description de la page si fournie */}
+          {description && (
+            <p class="page-description">{description}</p>
+          )}
+        </header>
+
+        <hr class="divider" />
+
+        <!-- ════════════════════════════════════════
+             BOÎTE À OUTILS (composants réutilisables)
+             Masquer sur une page : showToolkit={false}
+             ════════════════════════════════════════ -->
+        <ComponentShowcase show={showToolkit} />
+
+        <!-- ════════════════════════════════════════
+             CONTENU DE LA PAGE
+             Le slot{} reçoit tout le contenu de la page
+             qui utilise ce layout.
+             ════════════════════════════════════════ -->
+        <div class="page-content">
+          <slot />
+        </div>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- ── Pied de page ── -->
+  <Footer />
+</BaseLayout>
+
+<style>
+/* ── En-tête de page ── */
+.page-header {
+  margin-bottom: var(--space-6);
+  animation: fadeInUp 0.5s ease;
+}
+
+/* ── Fil d'Ariane ── */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.breadcrumb a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.breadcrumb a:hover { color: var(--text-secondary); }
+.breadcrumb-sep { color: var(--text-muted); opacity: 0.5; }
+.breadcrumb [aria-current="page"] { color: var(--text-secondary); }
+
+/* ── Wrapper titre + icône + badge ── */
+.page-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+}
+
+.page-title-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.page-description {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  max-width: 680px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ── Zone de contenu ── */
+.page-content {
+  /* Les éléments enfants héritent du style global */
+  /* Ajouter ici des styles spécifiques au contenu si besoin */
+}
+
+/* ── Accent de couleur selon la section ── */
+.accent-cyber .breadcrumb a:last-of-type:not([aria-current]) {
+  color: var(--accent-cyber-dim);
+}
+.accent-lang .breadcrumb a:last-of-type:not([aria-current]) {
+  color: var(--accent-lang-dim);
+}
+</style>

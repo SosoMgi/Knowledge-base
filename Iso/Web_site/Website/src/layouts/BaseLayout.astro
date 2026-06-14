@@ -1,0 +1,164 @@
+---
+/**
+ * BaseLayout.astro — Layout de base (HTML, <head>, meta, scripts globaux)
+ * ─────────────────────────────────────────────────────────────────────────
+ * Utilisé par : PageLayout.astro, index.astro
+ *
+ * Props disponibles :
+ *   title       : string  — Titre de la page (balise <title>)
+ *   description : string  — Meta description
+ *   ogImage     : string? — Image Open Graph (partage réseaux sociaux)
+ *   lang        : string? — Langue HTML (défaut: "fr")
+ *
+ * Comment utiliser ce layout dans une page :
+ *   ---
+ *   import BaseLayout from '../layouts/BaseLayout.astro';
+ *   ---
+ *   <BaseLayout title="Ma Page" description="Description courte">
+ *     <!-- Votre contenu ici -->
+ *   </BaseLayout>
+ */
+
+// Destructuration des props passées au composant
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  lang?: string;
+}
+
+const {
+  title,
+  description = 'Base de connaissances personnelle — Cybersécurité, Résilience Opérationnelle Numérique & Langues',
+  ogImage = '/og-default.png',
+  lang = 'fr',
+} = Astro.props;
+
+// URL complète de la page actuelle (utile pour les meta canoniques)
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+// Titre complet affiché dans l'onglet du navigateur
+const fullTitle = title === 'Accueil'
+  ? 'CyberKnowledge — Base de Connaissances'
+  : `${title} | CyberKnowledge`;
+---
+
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <!-- ─── Encodage & Viewport ─── -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ─── SEO de base ─── -->
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalURL} />
+
+  <!-- ─── Open Graph (partage réseaux sociaux) ─── -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content={canonicalURL} />
+  <meta property="og:title"       content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image"       content={ogImage} />
+
+  <!-- ─── Favicon ─── -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- ─── Polices Google Fonts (preconnect pour la vitesse) ─── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- ─── Styles globaux ─── -->
+  <!-- Importé ici pour s'appliquer à toutes les pages -->
+  <link rel="stylesheet" href="/src/styles/global.css" />
+
+  <!-- ─── Slot <head> — pour ajouter des styles/scripts spécifiques à une page ─── -->
+  <!-- Exemple d'utilisation dans une page :
+       <BaseLayout ...>
+         <link slot="head" rel="stylesheet" href="/styles/page-specifique.css" />
+       </BaseLayout>
+  -->
+  <slot name="head" />
+
+  <!-- ─── Thème (évite le flash de mauvais thème) ─── -->
+  <script is:inline>
+    // Ce script est exécuté avant le rendu pour éviter le "flash"
+    // Expansion future : ajouter la gestion du thème clair/sombre ici
+    document.documentElement.setAttribute('data-theme', 'dark');
+  </script>
+</head>
+
+<body>
+  <!-- ══════════════════════════════════════════════════════
+       Le contenu de chaque page/layout s'insère ici
+       via le mécanisme de <slot /> d'Astro
+       ══════════════════════════════════════════════════════ -->
+  <slot />
+
+  <!-- ─── Script global ─── -->
+  <script>
+    /**
+     * Script chargé sur TOUTES les pages.
+     * Ajouter ici des comportements globaux (ex : analytics, thème, etc.)
+     */
+
+    // ── Gestion du menu mobile (hamburger) ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    if (hamburger && mobileMenu) {
+      hamburger.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('is-open');
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+        // Empêche le scroll de la page quand le menu est ouvert
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      });
+
+      // Fermer le menu mobile si on clique en dehors
+      document.addEventListener('click', (e) => {
+        if (!hamburger.contains(e.target as Node) && !mobileMenu.contains(e.target as Node)) {
+          mobileMenu.classList.remove('is-open');
+          hamburger.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        }
+      });
+    }
+
+    // ── Fermeture des dropdowns nav au clic extérieur ──
+    document.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      if (!target.closest('.nav-dropdown-wrapper')) {
+        document.querySelectorAll('.nav-dropdown-wrapper').forEach(w => {
+          (w as HTMLElement).blur();
+        });
+      }
+    });
+
+    // ── Marquer le lien actif dans la navigation ──
+    const currentPath = window.location.pathname;
+    document.querySelectorAll('.nav-link').forEach(link => {
+      const href = link.getAttribute('href');
+      if (href && (currentPath === href || (href !== '/' && currentPath.startsWith(href)))) {
+        link.classList.add('nav-link-active');
+      }
+    });
+  </script>
+</body>
+</html>
+
+<!-- ─── Styles scoped à ce layout ─── -->
+<style is:global>
+  /**
+   * Styles appliqués globalement depuis BaseLayout.
+   * Préférez mettre les styles dans global.css plutôt qu'ici
+   * pour une meilleure organisation.
+   */
+
+  /* Import du CSS global — solution de secours si le <link> ne fonctionne pas */
+  @import url('/src/styles/global.css');
+</style>

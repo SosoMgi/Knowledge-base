@@ -1,0 +1,662 @@
+---
+/**
+ * ComponentShowcase.astro — Boîte à Outils de Mise en Page
+ * ──────────────────────────────────────────────────────────
+ * Affiché en haut de chaque page de contenu.
+ * Montre des composants UI prêts à l'emploi avec leur code source.
+ *
+ * Pour MASQUER cette boîte sur une page, passez show={false}
+ *
+ * Props:
+ *   show : boolean — Afficher ou masquer (défaut: true)
+ */
+
+interface Props {
+  show?: boolean;
+}
+const { show = true } = Astro.props;
+if (!show) return;
+---
+
+<!-- La boîte à outils est masquée par défaut, clic sur le titre pour ouvrir -->
+<details class="toolkit-container" id="toolkit">
+  <summary class="toolkit-toggle">
+    <span class="toolkit-toggle-icon" aria-hidden="true">🛠️</span>
+    <span class="toolkit-toggle-title">Boîte à Outils — Composants Réutilisables</span>
+    <span class="toolkit-toggle-hint">Cliquer pour afficher les exemples de code</span>
+    <span class="toolkit-chevron" aria-hidden="true">▾</span>
+  </summary>
+
+  <div class="toolkit-body">
+    <p class="toolkit-intro">
+      Ces composants sont prêts à copier-coller dans n'importe quelle page de ce site.
+      Chaque exemple montre un aperçu visuel suivi du code HTML à utiliser.
+    </p>
+
+    <!-- ════════════════════════════════════════════
+         1. TABLEAU
+         ════════════════════════════════════════════ -->
+    <section class="toolkit-section">
+      <h3 class="toolkit-section-title">
+        <span class="tk-num">01</span> Tableau de données
+      </h3>
+
+      <!-- Aperçu -->
+      <div class="toolkit-preview">
+        <div class="kb-table-wrapper">
+          <table class="kb-table">
+            <thead>
+              <tr>
+                <th>Contrôle</th>
+                <th>Cadre</th>
+                <th>Priorité</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Gestion des accès</td>
+                <td>ISO 27001 — A.9</td>
+                <td>Haute</td>
+                <td><span class="col-ok">● Implémenté</span></td>
+              </tr>
+              <tr>
+                <td>Chiffrement</td>
+                <td>ISO 27001 — A.10</td>
+                <td>Haute</td>
+                <td><span class="col-warn">● En cours</span></td>
+              </tr>
+              <tr>
+                <td>Plan de reprise</td>
+                <td>DORA — Art. 11</td>
+                <td>Critique</td>
+                <td><span class="col-ko">● À faire</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Code -->
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">HTML</span>
+          <span>Copier le code ci-dessous</span>
+        </div>
+        <pre><code>{`<div class="kb-table-wrapper">
+  <table class="kb-table">
+    <thead>
+      <tr>
+        <th>Colonne 1</th>
+        <th>Colonne 2</th>
+        <th>Statut</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Valeur A</td>
+        <td>Valeur B</td>
+        <td><span class="col-ok">● OK</span></td>
+      </tr>
+      <tr>
+        <td>Valeur C</td>
+        <td>Valeur D</td>
+        <td><span class="col-warn">● En cours</span></td>
+      </tr>
+      <tr>
+        <td>Valeur E</td>
+        <td>Valeur F</td>
+        <td><span class="col-ko">● À faire</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- Classes statut : col-ok | col-warn | col-ko -->`}</code></pre>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         2. ACCORDÉON / MENU DÉROULANT
+         ════════════════════════════════════════════ -->
+    <section class="toolkit-section">
+      <h3 class="toolkit-section-title">
+        <span class="tk-num">02</span> Accordéon / Menu déroulant
+      </h3>
+
+      <!-- Aperçu -->
+      <div class="toolkit-preview">
+        <details class="kb-accordion">
+          <summary>▸ Section A — Cliquer pour ouvrir</summary>
+          <div class="kb-accordion-content">
+            Contenu de la section A. Remplacez ce texte par vos notes,
+            définitions ou exemples sur cette thématique.
+          </div>
+        </details>
+        <details class="kb-accordion">
+          <summary>▸ Section B — Autre accordéon</summary>
+          <div class="kb-accordion-content">
+            Contenu de la section B. Vous pouvez imbriquer des listes, tableaux,
+            ou d'autres composants à l'intérieur d'un accordéon.
+          </div>
+        </details>
+        <details class="kb-accordion">
+          <summary>▸ Section C — Troisième exemple</summary>
+          <div class="kb-accordion-content">
+            Contenu de la section C. Les accordéons fonctionnent sans JavaScript
+            grâce à la balise HTML native &lt;details&gt;.
+          </div>
+        </details>
+      </div>
+
+      <!-- Code -->
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">HTML</span>
+          <span>Balise native &lt;details&gt; — Pas de JS requis</span>
+        </div>
+        <pre><code>{`<details class="kb-accordion">
+  <summary>▸ Titre de la section</summary>
+  <div class="kb-accordion-content">
+    Votre contenu ici...
+  </div>
+</details>
+
+<!-- Répéter pour chaque section déroulante -->`}</code></pre>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         3. GRILLE DE CARTES (3 × 2)
+         ════════════════════════════════════════════ -->
+    <section class="toolkit-section">
+      <h3 class="toolkit-section-title">
+        <span class="tk-num">03</span> Grille de cartes (3 × 2)
+      </h3>
+
+      <!-- Aperçu -->
+      <div class="toolkit-preview">
+        <div class="card-grid">
+          {[
+            { icon: '🔐', title: 'Authentification', desc: 'MFA, SSO, gestion des identités' },
+            { icon: '🌐', title: 'Réseau', desc: 'Firewall, VPN, segmentation' },
+            { icon: '🔍', title: 'Détection', desc: 'SIEM, IDS/IPS, anomalies' },
+            { icon: '🚨', title: 'Réponse', desc: 'Incident response, playbooks' },
+            { icon: '📋', title: 'Conformité', desc: 'RGPD, ISO 27001, DORA' },
+            { icon: '🔬', title: 'Tests', desc: 'Pentest, audit, red team' },
+          ].map((card) => (
+            <div class="card-item">
+              <span class="card-item-icon" aria-hidden="true">{card.icon}</span>
+              <div class="card-item-title">{card.title}</div>
+              <p class="card-item-desc">{card.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Code -->
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">HTML</span>
+          <span>Grille 3 colonnes — responsive 2 col sur tablette, 1 col sur mobile</span>
+        </div>
+        <pre><code>{`<div class="card-grid">
+  <div class="card-item">
+    <span class="card-item-icon">🔐</span>
+    <div class="card-item-title">Titre</div>
+    <p class="card-item-desc">Description courte</p>
+  </div>
+  <!-- Répéter .card-item pour chaque carte -->
+  <!-- La grille accepte 3 × N cartes -->
+</div>
+
+<!-- Variantes couleur : card-item card-cyber | card-item card-lang -->`}</code></pre>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         4. CARTES RETOURNABLES (FLIP CARDS)
+         ════════════════════════════════════════════ -->
+    <section class="toolkit-section">
+      <h3 class="toolkit-section-title">
+        <span class="tk-num">04</span> Cartes retournables (survol ou clic)
+      </h3>
+
+      <!-- Aperçu -->
+      <div class="toolkit-preview">
+        <div class="flip-card-grid">
+          <div class="flip-card" tabindex="0" role="button" aria-label="Retourner la carte CIA Triad">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <span class="flip-front-icon">🔒</span>
+                <span class="flip-front-title">CIA Triad</span>
+                <span class="flip-hint">Survoler pour voir</span>
+              </div>
+              <div class="flip-back">
+                <span class="flip-back-title">Définition</span>
+                <p class="flip-back-content">Confidentialité · Intégrité · Disponibilité — Les trois piliers fondamentaux de la sécurité de l'information.</p>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" tabindex="0" role="button" aria-label="Retourner la carte RGPD">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <span class="flip-front-icon">⚖️</span>
+                <span class="flip-front-title">RGPD</span>
+                <span class="flip-hint">Survoler pour voir</span>
+              </div>
+              <div class="flip-back">
+                <span class="flip-back-title">Définition</span>
+                <p class="flip-back-content">Règlement Général sur la Protection des Données — Cadre européen de protection des données personnelles en vigueur depuis mai 2018.</p>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" tabindex="0" role="button" aria-label="Retourner la carte Zero Trust">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <span class="flip-front-icon">🚫</span>
+                <span class="flip-front-title">Zero Trust</span>
+                <span class="flip-hint">Survoler pour voir</span>
+              </div>
+              <div class="flip-back">
+                <span class="flip-back-title">Définition</span>
+                <p class="flip-back-content">Modèle de sécurité : « Ne jamais faire confiance, toujours vérifier ». Chaque accès doit être authentifié et autorisé explicitement.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Code -->
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">HTML</span>
+          <span>Flip sur survol (CSS pur) — Ajouter la classe .flipped en JS pour le clic</span>
+        </div>
+        <pre><code>{`<div class="flip-card-grid">
+  <div class="flip-card" tabindex="0">
+    <div class="flip-card-inner">
+
+      <!-- Face avant -->
+      <div class="flip-front">
+        <span class="flip-front-icon">🔒</span>
+        <span class="flip-front-title">Titre</span>
+        <span class="flip-hint">Survoler pour voir</span>
+      </div>
+
+      <!-- Face arrière -->
+      <div class="flip-back">
+        <span class="flip-back-title">Définition</span>
+        <p class="flip-back-content">
+          Votre définition ou contenu ici...
+        </p>
+      </div>
+
+    </div>
+  </div>
+  <!-- Répéter pour chaque carte -->
+</div>`}</code></pre>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         5. PLACEHOLDER IMAGE
+         ════════════════════════════════════════════ -->
+    <section class="toolkit-section">
+      <h3 class="toolkit-section-title">
+        <span class="tk-num">05</span> Emplacement image (placeholder)
+      </h3>
+
+      <!-- Aperçu -->
+      <div class="toolkit-preview">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="img-placeholder img-ph-md">
+            <span class="img-placeholder-icon" aria-hidden="true">🖼️</span>
+            <span class="img-placeholder-text">Image à ajouter</span>
+            <span class="img-placeholder-dim">800 × 450 px recommandé</span>
+          </div>
+          <div class="img-placeholder img-ph-md">
+            <span class="img-placeholder-icon" aria-hidden="true">📷</span>
+            <span class="img-placeholder-text">Capture d'écran</span>
+            <span class="img-placeholder-dim">Schéma réseau</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Code -->
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">HTML</span>
+          <span>Remplacer par une balise &lt;img&gt; ou &lt;figure&gt; réelle</span>
+        </div>
+        <pre><code>{`<!-- Placeholder (à remplacer par une vraie image) -->
+<div class="img-placeholder img-ph-md">
+  <span class="img-placeholder-icon">🖼️</span>
+  <span class="img-placeholder-text">Image à ajouter</span>
+  <span class="img-placeholder-dim">800 × 450 px</span>
+</div>
+
+<!-- Vraie image (syntaxe Astro) -->
+<figure>
+  <img
+    src="/images/mon-schema.png"
+    alt="Description précise de l'image"
+    width="800"
+    height="450"
+    loading="lazy"
+  />
+  <figcaption>Légende de l'image</figcaption>
+</figure>
+
+<!-- Tailles dispo : img-ph-sm | img-ph-md | img-ph-lg | img-ph-wide -->`}</code></pre>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         6. ENCADRÉS SECTORIELS COLORÉS
+         ════════════════════════════════════════════ -->
+    <section class="toolkit-section">
+      <h3 class="toolkit-section-title">
+        <span class="tk-num">06</span> Encadrés sectoriels (couleurs par domaine)
+      </h3>
+
+      <!-- Aperçu -->
+      <div class="toolkit-preview">
+        <div class="sector-box sector-tech">
+          <div class="sector-box-label">💻 Technologie / IT</div>
+          <p>Application de ce contrôle dans le secteur IT : bonnes pratiques, outils recommandés, architecture type...</p>
+        </div>
+
+        <div class="sector-box sector-banking">
+          <div class="sector-box-label">🏦 Banque / Finance</div>
+          <p>Application dans le secteur bancaire : réglementations spécifiques, contraintes DORA, exigences BCE...</p>
+        </div>
+
+        <div class="sector-box sector-energy">
+          <div class="sector-box-label">⚡ Énergie</div>
+          <p>Application dans le secteur énergie : directives NIS2, opérateurs d'importance vitale (OIV), SCADA/ICS...</p>
+        </div>
+
+        <div class="sector-box sector-health">
+          <div class="sector-box-label">🏥 Santé</div>
+          <p>Application dans le secteur santé : données de santé (HDS), RGPD santé, certification HAS...</p>
+        </div>
+
+        <div class="sector-box sector-defense">
+          <div class="sector-box-label">🛡️ Défense / Gouvernement</div>
+          <p>Application dans le secteur défense : RGS, IGI 1300, classification des informations...</p>
+        </div>
+
+        <div class="sector-box sector-industrial">
+          <div class="sector-box-label">🏭 Industrie / OT</div>
+          <p>Application dans l'industrie : systèmes ICS/SCADA, IEC 62443, convergence IT/OT...</p>
+        </div>
+      </div>
+
+      <!-- Code -->
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">HTML</span>
+          <span>Classes disponibles pour les secteurs</span>
+        </div>
+        <pre><code>{`<!-- Choisir la classe selon le secteur -->
+<div class="sector-box sector-tech">
+  <div class="sector-box-label">💻 Technologie / IT</div>
+  <p>Votre contenu spécifique à ce secteur...</p>
+</div>
+
+<!-- Classes disponibles :
+  sector-tech        → Bleu   (IT / Technologie)
+  sector-banking     → Rouge  (Banque / Finance)
+  sector-energy      → Orange (Énergie)
+  sector-health      → Vert   (Santé)
+  sector-defense     → Violet (Défense / Gouvernement)
+  sector-industrial  → Jaune  (Industrie / OT)
+  sector-telecom     → Cyan   (Télécom)
+-->`}</code></pre>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         7. BLOCS D'ALERTE / NOTES
+         ════════════════════════════════════════════ -->
+    <section class="toolkit-section">
+      <h3 class="toolkit-section-title">
+        <span class="tk-num">07</span> Blocs d'alerte et notes
+      </h3>
+
+      <!-- Aperçu -->
+      <div class="toolkit-preview">
+        <div class="alert alert-info">
+          <span class="alert-icon" aria-hidden="true">ℹ️</span>
+          <div class="alert-content">
+            <strong>Information</strong>
+            <p>Utilisez ce bloc pour une note informative ou une précision importante.</p>
+          </div>
+        </div>
+
+        <div class="alert alert-success">
+          <span class="alert-icon" aria-hidden="true">✅</span>
+          <div class="alert-content">
+            <strong>Bonne pratique</strong>
+            <p>Ce bloc indique une bonne pratique à appliquer ou une recommandation positive.</p>
+          </div>
+        </div>
+
+        <div class="alert alert-warning">
+          <span class="alert-icon" aria-hidden="true">⚠️</span>
+          <div class="alert-content">
+            <strong>Attention</strong>
+            <p>Ce bloc signale un point d'attention, un piège courant ou une précaution à prendre.</p>
+          </div>
+        </div>
+
+        <div class="alert alert-danger">
+          <span class="alert-icon" aria-hidden="true">🚨</span>
+          <div class="alert-content">
+            <strong>Danger / Critique</strong>
+            <p>Ce bloc indique une vulnérabilité critique, une erreur à ne pas commettre ou un risque élevé.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Code -->
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">HTML</span>
+          <span>4 niveaux : info | success | warning | danger</span>
+        </div>
+        <pre><code>{`<div class="alert alert-info">
+  <span class="alert-icon">ℹ️</span>
+  <div class="alert-content">
+    <strong>Titre</strong>
+    <p>Contenu du message...</p>
+  </div>
+</div>
+
+<!-- alert-info    → Bleu    (information)     -->
+<!-- alert-success → Vert    (bonne pratique)  -->
+<!-- alert-warning → Jaune   (attention)       -->
+<!-- alert-danger  → Rouge   (critique)        -->`}</code></pre>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         8. BARRE DE PROGRESSION
+         ════════════════════════════════════════════ -->
+    <section class="toolkit-section">
+      <h3 class="toolkit-section-title">
+        <span class="tk-num">08</span> Barre de progression / niveau
+      </h3>
+
+      <!-- Aperçu -->
+      <div class="toolkit-preview">
+        <div style="display: flex; flex-direction: column; gap: 1.25rem; max-width: 400px;">
+          {[
+            { label: 'ISO 27001', pct: 75, badge: 'Lead Implementer' },
+            { label: 'NIST CSF', pct: 60, badge: 'Practitioner' },
+            { label: 'DORA', pct: 40, badge: 'En cours' },
+          ].map((item) => (
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <span style="font-family: var(--font-display); font-size: var(--text-sm); color: var(--text-primary);">{item.label}</span>
+                <span class="badge badge-cyber">{item.badge}</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style={`width: ${item.pct}%`}></div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Code -->
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-lang">HTML</span>
+          <span>Modifier width: XX% pour ajuster le niveau</span>
+        </div>
+        <pre><code>{`<div>
+  <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+    <span>ISO 27001</span>
+    <span class="badge badge-cyber">Lead Implementer</span>
+  </div>
+  <div class="progress-bar">
+    <!-- Modifier le % selon la progression -->
+    <div class="progress-fill" style="width: 75%"></div>
+    <!-- Variante langue : class="progress-fill lang-fill" -->
+  </div>
+</div>`}</code></pre>
+      </div>
+    </section>
+
+  </div><!-- /toolkit-body -->
+</details>
+
+<!-- Script pour les flip cards (clic au clavier) -->
+<script>
+  document.querySelectorAll('.flip-card').forEach(card => {
+    card.addEventListener('click', () => card.classList.toggle('flipped'));
+    card.addEventListener('keydown', (e: Event) => {
+      const ke = e as KeyboardEvent;
+      if (ke.key === 'Enter' || ke.key === ' ') {
+        e.preventDefault();
+        (e.currentTarget as HTMLElement).classList.toggle('flipped');
+      }
+    });
+  });
+</script>
+
+<style>
+/* ── Conteneur principal de la boîte à outils ── */
+.toolkit-container {
+  margin-bottom: var(--space-10);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+/* ── Bouton d'ouverture (summary) ── */
+.toolkit-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  cursor: pointer;
+  background: var(--bg-raised);
+  border-bottom: 1px solid transparent;
+  list-style: none;
+  transition: background var(--transition-fast);
+  user-select: none;
+}
+
+.toolkit-toggle::-webkit-details-marker { display: none; }
+.toolkit-toggle:hover { background: var(--bg-hover); }
+
+.toolkit-container[open] .toolkit-toggle { border-bottom-color: var(--border-subtle); }
+
+.toolkit-toggle-icon { font-size: 1.2rem; }
+
+.toolkit-toggle-title {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent-cyber);
+  letter-spacing: 0.03em;
+}
+
+.toolkit-toggle-hint {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+.toolkit-chevron {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: transform var(--transition-base);
+}
+
+.toolkit-container[open] .toolkit-chevron { transform: rotate(180deg); }
+
+/* ── Corps de la boîte à outils ── */
+.toolkit-body {
+  padding: var(--space-6);
+}
+
+.toolkit-intro {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  margin-bottom: var(--space-8);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-raised);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--accent-cyber-dim);
+}
+
+/* ── Section de chaque composant ── */
+.toolkit-section {
+  margin-bottom: var(--space-10);
+  padding-bottom: var(--space-10);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.toolkit-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.toolkit-section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-5);
+  border: none;
+  padding: 0;
+}
+
+.tk-num {
+  font-family: var(--font-code);
+  font-size: var(--text-xs);
+  color: var(--accent-cyber);
+  background: var(--accent-cyber-glow);
+  border: 1px solid rgba(0,229,255,0.2);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.05em;
+}
+
+/* ── Zone de prévisualisation ── */
+.toolkit-preview {
+  background: var(--bg-abyss);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  margin-bottom: var(--space-4);
+}
+</style>

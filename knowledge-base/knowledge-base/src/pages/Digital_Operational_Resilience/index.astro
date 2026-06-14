@@ -1,0 +1,51 @@
+---
+/**
+ * Digital_Operational_Resilience/index.astro — Vue d'ensemble de la section Cybersécurité
+ * URL : /Digital_Operational_Resilience/
+ */
+import PageLayout from '../../layouts/PageLayout.astro';
+
+const modules = [
+  { icon: '🔍', title: 'Vulnérabilités',      href: '/Digital_Operational_Resilience/vulnerabilites/', desc: 'CVE, CVSS, gestion des failles, zero-day',         status: 'wip' },
+  { icon: '🌐', title: 'Réseaux',              href: '/Digital_Operational_Resilience/reseaux/',        desc: 'Architecture, protocoles, segmentation, firewalls', status: 'wip' },
+  { icon: '🚨', title: 'Incidents',            href: '/Digital_Operational_Resilience/incidents/',      desc: 'Réponse à incident, forensics, CSIRT/SOC',         status: 'wip' },
+  { icon: '⚖️', title: 'Gouvernance',          href: '/Digital_Operational_Resilience/gouvernance/',    desc: 'ISO 27001, NIST, DORA, CISSP, EBIOS…',             status: 'active' },
+  { icon: '🔬', title: 'Tests & Audits',       href: '/Digital_Operational_Resilience/tests/',          desc: 'Pentest, Red Team, audit, bug bounty',             status: 'wip' },
+  { icon: '♻️', title: 'Continuité',           href: '/Digital_Operational_Resilience/continuite/',     desc: 'PCA, PRA, RTO/RPO, DORA Art.11',                   status: 'wip' },
+  { icon: '⚠️', title: 'Gestion des Risques', href: '/Digital_Operational_Resilience/gestion-risques/', desc: 'EBIOS RM, ISO 31000, matrices de risques',         status: 'wip' },
+];
+---
+
+<PageLayout
+  title="Cybersécurité"
+  description="Vue d'ensemble — Normes, cadres, techniques et certifications en cybersécurité et résilience opérationnelle numérique."
+  section="cyber"
+  icon="🛡️"
+  showToolkit={false}
+>
+
+  <p>
+    Cette section regroupe l'ensemble de mes connaissances en <strong>cybersécurité</strong>
+    et <strong>résilience opérationnelle numérique</strong> : normes internationales,
+    cadres de gouvernance, techniques d'attaque et de défense, certifications et retours d'expérience.
+  </p>
+
+  <!-- Grille des modules -->
+  <div class="card-grid" style="margin-top: var(--space-8);">
+    {modules.map(m => (
+      <a href={m.href} class={`card-item ${m.status === 'active' ? 'card-cyber' : ''}`}
+         style="text-decoration:none;">
+        <span class="card-item-icon">{m.icon}</span>
+        <div class="card-item-title">{m.title}</div>
+        <p class="card-item-desc">{m.desc}</p>
+        {m.status === 'wip' && (
+          <span class="badge badge-wip" style="margin-top:auto;">En cours</span>
+        )}
+        {m.status === 'active' && (
+          <span class="badge badge-new" style="margin-top:auto;">Contenu disponible</span>
+        )}
+      </a>
+    ))}
+  </div>
+
+</PageLayout>

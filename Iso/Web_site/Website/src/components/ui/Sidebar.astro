@@ -1,0 +1,279 @@
+---
+/**
+ * Sidebar.astro — Barre latérale gauche (sous-navigation)
+ * ─────────────────────────────────────────────────────────
+ * Affiche une navigation secondaire adaptée à la section active.
+ *
+ * Props :
+ *   section : 'cyber' | 'langues' — Détermine le menu à afficher
+ *   current : string              — URL de la page actuelle (pour l'état actif)
+ */
+
+interface Props {
+  section: 'cyber' | 'langues';
+  current?: string;
+}
+
+const { section, current = '' } = Astro.props;
+
+// ── Menu de la section Cybersécurité ──
+const cyberMenu = [
+  { label: 'Vue d\'ensemble',      href: '/cybersecurite/',                icon: '📊', badge: null },
+  { label: 'Vulnérabilités',       href: '/cybersecurite/vulnerabilites/', icon: '🔍', badge: null },
+  { label: 'Réseaux',              href: '/cybersecurite/reseaux/',        icon: '🌐', badge: null },
+  { label: 'Incidents',            href: '/cybersecurite/incidents/',      icon: '🚨', badge: null },
+  { label: 'Gouvernance',          href: '/cybersecurite/gouvernance/',    icon: '⚖️', badge: 'ISO' },
+  { label: 'Tests & Audits',       href: '/cybersecurite/tests/',          icon: '🔬', badge: null },
+  { label: 'Continuité',           href: '/cybersecurite/continuite/',     icon: '♻️', badge: 'DORA' },
+  { label: 'Gestion des Risques',  href: '/cybersecurite/gestion-risques/', icon: '⚠️', badge: null },
+];
+
+// ── Menu de la section Langues ──
+const languesMenu = [
+  { label: 'Vue d\'ensemble', href: '/langues/',          icon: '🗺️', level: null },
+  { label: 'Français',        href: '/langues/francais/', icon: '🇫🇷', level: 'Natif' },
+  { label: 'Anglais',         href: '/langues/anglais/',  icon: '🇬🇧', level: 'C1' },
+  { label: 'Chinois',         href: '/langues/chinois/',  icon: '🇨🇳', level: 'B1' },
+  { label: 'Japonais',        href: '/langues/japonais/', icon: '🇯🇵', level: 'A2' },
+  { label: 'Allemand',        href: '/langues/allemand/', icon: '🇩🇪', level: 'B2' },
+  { label: 'Espagnol',        href: '/langues/espagnol/', icon: '🇪🇸', level: 'B1' },
+  { label: 'Arabe',           href: '/langues/arabe/',    icon: '🇸🇦', level: 'A1' },
+];
+
+const menu = section === 'cyber' ? cyberMenu : languesMenu;
+const accentClass = section === 'cyber' ? 'sidebar-cyber' : 'sidebar-lang';
+const sectionTitle = section === 'cyber' ? '🛡️ Cybersécurité' : '🌏 Langues';
+const sectionHref  = section === 'cyber' ? '/cybersecurite/' : '/langues/';
+
+// Détermine si un lien est actif
+const isActive = (href: string) => {
+  if (href === current) return true;
+  if (href !== '/cybersecurite/' && href !== '/langues/' && current.startsWith(href)) return true;
+  return false;
+};
+---
+
+<aside class={`sidebar ${accentClass}`} aria-label="Navigation de la section">
+
+  <!-- ── En-tête de la sidebar ── -->
+  <div class="sidebar-header">
+    <a href={sectionHref} class="sidebar-section-title">
+      {sectionTitle}
+    </a>
+  </div>
+
+  <!-- ── Navigation ── -->
+  <nav>
+    <ul class="sidebar-menu" role="list">
+      {menu.map((item) => {
+        const active = isActive(item.href);
+        return (
+          <li class="sidebar-menu-item">
+            <a
+              href={item.href}
+              class={`sidebar-link ${active ? 'sidebar-link-active' : ''}`}
+              aria-current={active ? 'page' : undefined}
+            >
+              <!-- Indicateur actif (barre gauche) -->
+              {active && <span class="sidebar-active-bar" aria-hidden="true"></span>}
+
+              <!-- Icône -->
+              <span class="sidebar-link-icon" aria-hidden="true">{item.icon}</span>
+
+              <!-- Libellé -->
+              <span class="sidebar-link-label">{item.label}</span>
+
+              <!-- Badge (ex: ISO, DORA) ou Niveau de langue -->
+              {section === 'cyber' && (item as any).badge && (
+                <span class="sidebar-badge">{(item as any).badge}</span>
+              )}
+              {section === 'langues' && (item as any).level && (
+                <span class={`sidebar-level level-${((item as any).level as string).toLowerCase().replace(/[^a-z0-9]/g,'')}`}>
+                  {(item as any).level}
+                </span>
+              )}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+
+  <!-- ── Pied de sidebar : Ressources rapides ── -->
+  <div class="sidebar-footer">
+    <p class="sidebar-footer-title">Ressources</p>
+    <ul class="sidebar-resources" role="list">
+      {section === 'cyber' ? (
+        <>
+          <li><a href="https://nvd.nist.gov/" target="_blank" rel="noopener" class="sidebar-resource-link">🔗 NVD / NIST</a></li>
+          <li><a href="https://www.cert.ssi.gouv.fr/" target="_blank" rel="noopener" class="sidebar-resource-link">🔗 ANSSI CERT</a></li>
+          <li><a href="https://attack.mitre.org/" target="_blank" rel="noopener" class="sidebar-resource-link">🔗 MITRE ATT&CK</a></li>
+        </>
+      ) : (
+        <>
+          <li><a href="https://www.anki.net/" target="_blank" rel="noopener" class="sidebar-resource-link">🔗 Anki (flashcards)</a></li>
+          <li><a href="https://www.duolingo.com/" target="_blank" rel="noopener" class="sidebar-resource-link">🔗 Duolingo</a></li>
+        </>
+      )}
+    </ul>
+  </div>
+
+</aside>
+
+<style>
+/* ── Sidebar conteneur ── */
+.sidebar {
+  width: var(--sidebar-width);
+  min-height: calc(100vh - var(--header-height));
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-subtle);
+  padding: var(--space-6) 0;
+  position: sticky;
+  top: var(--header-height);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+/* ── En-tête ── */
+.sidebar-header {
+  padding: 0 var(--space-4) var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: var(--space-4);
+}
+
+.sidebar-section-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+}
+
+.sidebar-cyber .sidebar-section-title { color: var(--accent-cyber); }
+.sidebar-lang  .sidebar-section-title { color: var(--accent-lang); }
+
+.sidebar-section-title:hover {
+  background: var(--bg-hover);
+  opacity: 1;
+}
+
+/* ── Menu items ── */
+.sidebar-menu { list-style: none; padding: 0 var(--space-2); }
+
+.sidebar-menu-item { margin-bottom: 2px; }
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.sidebar-link:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+  opacity: 1;
+}
+
+/* État actif */
+.sidebar-link-active {
+  color: var(--text-primary) !important;
+  background: var(--bg-raised) !important;
+}
+
+.sidebar-cyber .sidebar-link-active { color: var(--accent-cyber) !important; }
+.sidebar-lang  .sidebar-link-active { color: var(--accent-lang) !important; }
+
+/* Barre indicatrice gauche (lien actif) */
+.sidebar-active-bar {
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  border-radius: 0 2px 2px 0;
+}
+
+.sidebar-cyber .sidebar-active-bar { background: var(--accent-cyber); box-shadow: 0 0 6px var(--accent-cyber); }
+.sidebar-lang  .sidebar-active-bar { background: var(--accent-lang); box-shadow: 0 0 6px var(--accent-lang); }
+
+.sidebar-link-icon  { font-size: 0.95rem; flex-shrink: 0; width: 20px; text-align: center; }
+.sidebar-link-label { flex: 1; }
+
+/* Badge (ex: ISO, DORA) */
+.sidebar-badge {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--accent-cyber-glow);
+  color: var(--accent-cyber);
+  border: 1px solid rgba(0,229,255,0.25);
+}
+
+/* Niveau de langue */
+.sidebar-level {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid;
+  color: var(--accent-lang);
+  border-color: rgba(255,193,7,0.3);
+  background: rgba(255,193,7,0.06);
+}
+
+/* ── Pied de sidebar ── */
+.sidebar-footer {
+  margin-top: auto;
+  padding: var(--space-4) var(--space-4) 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.sidebar-footer-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.sidebar-resources { list-style: none; }
+
+.sidebar-resource-link {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: var(--space-1) 0;
+  transition: color var(--transition-fast);
+}
+
+.sidebar-resource-link:hover { color: var(--text-secondary); opacity: 1; }
+
+/* ── Responsive (masquer sidebar sur mobile, remplacer par un menu) ── */
+@media (max-width: 1024px) {
+  .sidebar {
+    display: none; /* La sidebar mobile sera gérée autrement */
+  }
+}
+</style>

@@ -1,0 +1,40 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+const langues = [
+  { flag: '🇫🇷', nom: 'Français',  href: '/langues/francais/', niveau: 'Natif',  pct: 100 },
+  { flag: '🇬🇧', nom: 'Anglais',   href: '/langues/anglais/',  niveau: 'C1',     pct: 80  },
+  { flag: '🇩🇪', nom: 'Allemand',  href: '/langues/allemand/', niveau: 'B2',     pct: 65  },
+  { flag: '🇨🇳', nom: 'Chinois',   href: '/langues/chinois/',  niveau: 'B1',     pct: 45  },
+  { flag: '🇪🇸', nom: 'Espagnol',  href: '/langues/espagnol/', niveau: 'B1',     pct: 45  },
+  { flag: '🇯🇵', nom: 'Japonais',  href: '/langues/japonais/', niveau: 'A2',     pct: 25  },
+  { flag: '🇸🇦', nom: 'Arabe',     href: '/langues/arabe/',    niveau: 'A1',     pct: 10  },
+];
+---
+<PageLayout title="Langues" section="langues" icon="🌏"
+  description="Progression globale dans mes apprentissages linguistiques." showToolkit={false}>
+
+  <p>
+    Suivi de ma progression dans l'apprentissage de <strong>7 langues</strong>.
+    Niveaux selon le Cadre Européen Commun de Référence (CECR / CEFR).
+  </p>
+
+  <div style="display:flex; flex-direction:column; gap: var(--space-5); margin-top: var(--space-8);">
+    {langues.map(l => (
+      <a href={l.href} style="text-decoration:none;">
+        <div class="card" style="display:flex; align-items:center; gap: var(--space-5);">
+          <span style="font-size: 2rem; flex-shrink:0;">{l.flag}</span>
+          <div style="flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-2);">
+              <span style="font-family:var(--font-display); font-weight:600; color:var(--text-primary);">{l.nom}</span>
+              <span class="level-tag">{l.niveau}</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill lang-fill" style={`width: ${l.pct}%`}></div>
+            </div>
+          </div>
+          <span style="color:var(--text-muted); font-size:1.2rem;">→</span>
+        </div>
+      </a>
+    ))}
+  </div>
+</PageLayout>
